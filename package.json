@@ -4,15 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 9000",
-    "build": "next build && next export",
+    "build": "next build && next-sitemap --config next-sitemap.config.js && next export",
     "start": "next start",
     "lint": "next lint",
     "lint:fix": "eslint src --fix && yarn format",
     "lint:strict": "eslint --max-warnings=0 src",
-    "typecheck": "tsc --noEmit --incremental false",
+    "typecheck": "git submodule update --init src/extensions/d2-vscode && tsc --noEmit --incremental false",
     "format": "prettier -w .",
-    "format:check": "prettier -c .",
-    "postbuild": "next-sitemap --config next-sitemap.config.js"
+    "format:check": "prettier -c ."
   },
   "dependencies": {
     "@tippyjs/react": "^4.2.6",
@@ -62,5 +61,9 @@
     "**/*.{json,css,scss,md}": [
       "prettier -w"
     ]
-  }
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "yarn@1.22.22"
 }
