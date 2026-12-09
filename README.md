@@ -69,7 +69,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser test serves the static export, checks every available SVG against the checked-in render, exercises shared links and runs the D2 editor with all three layouts. To check a deployment, set `SITE_URL`. To include WebKit, install it with Playwright and set `BROWSERS=chromium,webkit`.
+The browser test serves the static export, checks every available SVG against the checked-in render, exercises shared links and runs the D2 editor with TALA and ELK. To check a deployment, set `SITE_URL`. To include WebKit, install it with Playwright and set `BROWSERS=chromium,webkit`.
 
 ### Production hosting
 
@@ -111,7 +111,7 @@ Vercel owns production.
 
 ### Regenerate the diagrams
 
-[Renderer versions](src/constant/renderers.json) are shared by the site and the generation script. The root npm lockfile pins D2.js. D2, Dagre, ELK and TALA run through that SDK with no additional D2 binaries or credentials.
+[Renderer versions](src/constant/renderers.json) are shared by the site and the generation script. The root npm lockfile pins D2.js. D2 uses TALA by default and also supports ELK. Both layouts run through that SDK with no additional D2 binaries or credentials.
 
 ```sh
 npm run render -- --engine d2
@@ -137,7 +137,7 @@ Create a numbered directory under `src/examples/`. Include a short `description.
 
 Use `source.json` to give the gallery card a title and record the upstream project, a link to the original file at a specific revision, its license, and what changed for the comparison. Include the upstream license in `LICENSE.txt` and retain its copyright and attribution notices. All four language examples should show the same relationships.
 
-If the comparison uses an excerpt, keep the complete, self-contained corpus source in `original.d2`. The renderer produces `original.svg` with the source's own layout settings. When the comparison already includes the complete D2 source, the site reuses its existing SVG. Set `originalLayout` in `source.json` if the original uses ELK or TALA. Readers can open the complete SVG or load the full source in the D2 Playground.
+If the comparison uses an excerpt, keep the complete, self-contained corpus source in `original.d2`. Record its layout in `source.json`. The renderer produces `original.svg` with that layout. For historical Dagre sources, keep the original SVG. The playground opens the same source with TALA. When the comparison already includes the complete D2 source, the site reuses its existing SVG. Readers can open the complete SVG or load the full source in the D2 Playground.
 
 ### Adding features
 

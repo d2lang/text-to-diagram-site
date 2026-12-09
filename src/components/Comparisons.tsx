@@ -44,7 +44,7 @@ const languages: Record<string, { link: string; description: string }> = {
   d2: {
     link: 'https://d2lang.com',
     description:
-      'D2 describes diagrams with shapes, connections and containers. Its Go compiler also runs in browsers and Node.js through D2.js. These examples use D2.js with TALA, Dagre and ELK.',
+      'D2 describes diagrams with shapes, connections and containers. Its Go compiler also runs in browsers and Node.js through D2.js. These examples use D2.js with TALA and ELK.',
   },
   plantuml: {
     link: 'https://plantuml.com',

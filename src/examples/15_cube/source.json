@@ -3,5 +3,6 @@
   "project": "Rubik’s Cube Timer",
   "url": "https://github.com/jayhemnani9910/rubiks-cube/blob/1e2bbe219db5113865be68eef947438bc5881424/docs/architecture.d2",
   "license": "MIT",
-  "adaptation": "Excerpt of the timer, session and statistics paths. The four application layers retain the original colors. Scramble generation, 3D rendering and external services are omitted."
+  "adaptation": "Excerpt of the timer, session and statistics paths. The four application layers retain the original colors. Scramble generation, 3D rendering and external services are omitted.",
+  "originalLayout": "dagre"
 }

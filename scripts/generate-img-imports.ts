@@ -76,6 +76,17 @@ function generateImgImports(): void {
       content.switchCases.push(`      return ${importName};`);
     });
 
+    // Keep old bookmarks to the content-hashed SVGs working. Archived renders are
+    // excluded from the layout menu, which reads only the render directory.
+    if (fs.existsSync(path.join(EXAMPLES_DIR, dir, 'archive/d2_dagre.svg'))) {
+      const id = `d2_${exampleName}_archived_dagre`;
+      content.imports.push(`import ${id} from '@/examples/${dir}/archive/d2_dagre.svg';`);
+      content.switchCases.push(
+        `    case 'd2-${exampleName}-dagre':`,
+        `      return ${id};`,
+      );
+    }
+
     if (fs.existsSync(path.join(EXAMPLES_DIR, dir, 'original.d2'))) {
       const id = `d2_${exampleName}_original`;
       content.imports.push(`import ${id} from '@/examples/${dir}/original.svg';`);
@@ -95,7 +106,7 @@ function generateImgImports(): void {
 
   // Generate the complete file content
   const fileContent = `// Auto-generated file - do not edit manually
-// This file contains all image imports from the examples render directories
+// This file contains the current and archived example images
 
 ${content.imports.join('\n')}
 

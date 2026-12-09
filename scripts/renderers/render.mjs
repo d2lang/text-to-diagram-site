@@ -138,11 +138,22 @@ try {
       const original = join(cwd, 'original.d2');
       if (existsSync(original)) {
         // Preserve the complete project diagram and its own layout settings.
-        const { title } = JSON.parse(readFileSync(join(cwd, 'source.json'), 'utf8'));
-        const svg = await d2.renderSVG(readFileSync(original, 'utf8'), { title });
-        writeFileSync(join(cwd, 'original.svg'), standalone(embed(svg)));
+        const { title, originalLayout = 'tala' } = JSON.parse(
+          readFileSync(join(cwd, 'source.json'), 'utf8'),
+        );
+        const image = join(cwd, 'original.svg');
+        if (originalLayout === 'dagre') {
+          // Preserve the complete project's historical render as recorded.
+          standalone(readFileSync(image, 'utf8'));
+        } else {
+          const svg = await d2.renderSVG(readFileSync(original, 'utf8'), {
+            title,
+            layout: originalLayout,
+          });
+          writeFileSync(image, standalone(embed(svg)));
+        }
       }
-      for (const layout of ['dagre', 'elk', 'tala']) {
+      for (const layout of ['tala', 'elk']) {
         const title = 'D2 ' + name.replace(/^\d+_/, '') + ' example';
         save(
           'd2_' + layout,
