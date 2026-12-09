@@ -1,0 +1,8 @@
+{
+  "title": "Mocha SoC",
+  "project": "lowRISC Mocha",
+  "url": "https://github.com/lowRISC/mocha/blob/b5973217f704923917e7761f73df7dfcb8d0c345/doc/img/mocha.d2",
+  "license": "Apache-2.0",
+  "adaptation": "Excerpt of the memory and peripheral paths. The comparison groups the peripherals into one block, omits unrelated interfaces and retains the original cache and tag conventions.",
+  "originalLayout": "elk"
+}

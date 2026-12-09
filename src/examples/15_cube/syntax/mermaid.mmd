@@ -1,0 +1,33 @@
+flowchart TB
+    user(["User"])
+
+    subgraph presentation["Presentation layer"]
+        display["Timer display"]
+        panel["Stats panel"]
+    end
+    subgraph logic["Domain logic"]
+        engine["Timer engine"]
+        session["Session manager"]
+        stats["Statistics computer"]
+    end
+    subgraph rendering["Rendering layer"]
+        charts["Chart.js charts"]
+    end
+    subgraph data["Data layer"]
+        storage[("LocalStorage")]
+    end
+
+    user -->|Space / click| display
+    display -->|Start / stop| engine
+    panel -->|View charts| charts
+    engine -->|Record solve| stats
+    session -->|Filter by session| stats
+    engine -->|Save solve| storage
+    stats -->|Read solves| storage
+    stats -->|Update data| charts
+
+    style user fill:#e0f2fe
+    style presentation fill:#f0fdf4
+    style logic fill:#ede9fe
+    style rendering fill:#fef3c7
+    style data fill:#fce7f3

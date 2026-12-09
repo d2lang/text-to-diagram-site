@@ -1,0 +1,32 @@
+direction: down
+
+extract: Extract flight tracks {
+  style.fill: "#f0e8f4"
+  radargrams: Radargram files {shape: page}
+  process: Extract and subsample {shape: hexagon}
+  tracks: Ground tracks (.csv) {shape: page}
+
+  radargrams -> process -> tracks
+}
+
+index: Build the spatial index {
+  style.fill: "#f4e8e0"
+  points: Ice-thickness points {shape: page}
+  metadata: Regional GeoPackage {shape: cylinder}
+  build: Create GeoPackage index {shape: hexagon}
+  indexed: GeoPackage with geometry {shape: cylinder}
+
+  points -> build
+  metadata -> build -> indexed
+}
+
+map: Style for QGIS {
+  style.fill: "#e0f0e8"
+  style_layers: Style map layers {shape: hexagon}
+  layers: QGIS layer definition (.qlr) {shape: page}
+
+  style_layers -> layers
+}
+
+extract.tracks -> index.build
+index.indexed -> map.style_layers

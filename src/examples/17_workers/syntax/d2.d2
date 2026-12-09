@@ -1,0 +1,38 @@
+# Adapted from Go Queue's worker architecture. Copyright (c) 2021 Bo-Yi Wu (MIT).
+direction: down
+vars.d2-config.pad: 12
+**.style.font-size: 24
+classes: {
+  endpoint: {
+    style.fill: "#ffefd5"
+    style.border-radius: 8
+    style.font: mono
+  }
+  library: {style.fill: "#f0fff0"}
+}
+
+s1: Service01 {
+  task: Task01 {style.multiple: true}
+  lib: Queue Library {class: library; p: Producer {class: endpoint}}
+  task -> lib.p: Enqueue
+}
+s2: Service02 {
+  task: Task01 {style.multiple: true}
+  lib: Queue Library {class: library; p: Producer {class: endpoint}}
+  task -> lib.p: Enqueue
+}
+ring: Ring Buffer {shape: cylinder; style.fill: "#e1eef8"}
+rabbit: RabbitMQ {shape: queue; style.fill: "#e1eef8"}
+s1.lib.p -> ring: Store
+s2.lib.p -> rabbit: Store
+
+worker: Worker02 {
+  lib1: Queue Library {class: library; c: Consumer {class: endpoint}}
+  lib2: Queue Library {class: library; c: Consumer {class: endpoint}}
+  t1: Task01 {style.multiple: true}
+  t3: Task03 {style.multiple: true}
+  lib1.c -> t1: Handle
+  lib2.c -> t3: Handle
+}
+ring -> worker.lib1.c: Fetch
+rabbit -> worker.lib2.c: Fetch

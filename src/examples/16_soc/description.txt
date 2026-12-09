@@ -1,0 +1,1 @@
+Follow Mocha’s cache subsystem to two crossbars. AXI connects to SRAM and reaches external DDR3 through tag control. TileLink connects to the peripherals. Pink components are uncached and dashed outlines mark components that ignore capability tags.

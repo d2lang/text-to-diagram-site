@@ -1,0 +1,21 @@
+// Adapted from Go Queue's worker architecture. Copyright (c) 2021 Bo-Yi Wu (MIT).
+digraph Workers {
+  graph [rankdir=TB, overlap=voronoi, sep="+12"];
+  node [shape=box, style=filled, fillcolor="white", color="#45556e", fontname="Helvetica"];
+  edge [len=1.5, color="#45556e", arrowsize=0.7, fontname="Helvetica", fontsize=11];
+
+  // The service name on each node keeps the two routes distinct in either layout.
+  in1 [label="Service01\nTask01"]; in2 [label="Service02\nTask01"];
+  p1 [label="Service01\nQueue Library\nProducer", fillcolor="#ffefd5"];
+  p2 [label="Service02\nQueue Library\nProducer", fillcolor="#ffefd5"];
+  ring [label="Ring Buffer", shape=cylinder, fillcolor="#e1eef8"];
+  rabbit [label="RabbitMQ", shape=cylinder, fillcolor="#e1eef8"];
+  c1 [label="Worker02\nQueue Library 1\nConsumer", fillcolor="#ffefd5"];
+  c2 [label="Worker02\nQueue Library 2\nConsumer", fillcolor="#ffefd5"];
+  t1 [label="Worker02\nTask01"]; t3 [label="Worker02\nTask03"];
+
+  in1 -> p1 [label="Enqueue"];   in2 -> p2 [label="Enqueue"];
+  p1 -> ring [label="Store"];   p2 -> rabbit [label="Store"];
+  ring -> c1 [label="Fetch"];   rabbit -> c2 [label="Fetch"];
+  c1 -> t1 [label="Handle"];    c2 -> t3 [label="Handle"];
+}

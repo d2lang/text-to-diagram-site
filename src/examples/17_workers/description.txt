@@ -1,0 +1,1 @@
+Two services send tasks to the same Go Queue worker through different stores. Follow Service01 through the ring buffer to Task01, and Service02 through RabbitMQ to Task03. Worker02 uses a separate consumer for each route.

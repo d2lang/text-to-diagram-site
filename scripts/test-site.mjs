@@ -1,6 +1,8 @@
 // Verify a local static export, or the deployment at SITE_URL, against this checkout.
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { existsSync } from 'node:fs';
+import { inflateRawSync } from 'node:zlib';
 import { readFile, readdir } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
@@ -95,8 +97,15 @@ async function check(browserName) {
     let missing = 0;
     for (const dir of (await readdir(examples)).filter((d) => /^\d+_/.test(d)).sort()) {
       const name = dir.replace(/^\d+_/, '');
+      const folder = new URL(dir + '/', examples);
+      const metadata = new URL('source.json', folder);
+      const credit = existsSync(metadata)
+        ? JSON.parse(await readFile(metadata, 'utf8'))
+        : undefined;
       const title =
-        { wiiu: 'Wii U', latex: 'LaTeX' }[name] ?? name[0].toUpperCase() + name.slice(1);
+        credit?.title ??
+        { wiiu: 'Wii U', latex: 'LaTeX' }[name] ??
+        name[0].toUpperCase() + name.slice(1);
       await page
         .locator('#choices')
         .getByRole('button', { name: title, exact: true })
@@ -105,6 +114,52 @@ async function check(browserName) {
         .locator('#choices button[aria-pressed="true"]')
         .filter({ hasText: title })
         .waitFor();
+      if (credit) {
+        const attribution = page.locator('#project-source');
+        const sourceLink = attribution.getByRole('link', {
+          name: credit.project,
+          exact: true,
+        });
+        assert.equal(await sourceLink.getAttribute('href'), credit.url);
+        assert.equal(
+          await attribution
+            .getByRole('link', { name: credit.license, exact: true })
+            .getAttribute('href'),
+          `https://github.com/d2lang/text-to-diagram-site/blob/master/src/examples/${dir}/LICENSE.txt`,
+        );
+        await attribution.getByText(credit.adaptation, { exact: true }).waitFor();
+        const editUrl = new URL(
+          await attribution
+            .getByRole('link', { name: 'Edit complete diagram in D2 Playground' })
+            .getAttribute('href'),
+        );
+        assert.equal(editUrl.origin, 'https://play.d2lang.com');
+        const originalFile = new URL('original.d2', folder);
+        const excerpt = existsSync(originalFile);
+        const fullSource = await readFile(
+          excerpt ? originalFile : new URL('syntax/d2.d2', folder),
+        );
+        assert.ok(
+          inflateRawSync(
+            Buffer.from(editUrl.searchParams.get('script'), 'base64url'),
+          ).equals(fullSource),
+        );
+        const fullSvg = await readFile(
+          new URL(
+            excerpt
+              ? 'original.svg'
+              : 'render/d2_' + (credit.originalLayout ?? 'dagre') + '.svg',
+            folder,
+          ),
+        );
+        const fullUrl = await attribution
+          .getByRole('link', { name: 'View complete diagram' })
+          .getAttribute('href');
+        assert.ok(fullUrl);
+        const fullRes = await page.request.get(new URL(fullUrl, base).href);
+        assert.equal(fullRes.status(), 200);
+        assert.ok(fullSvg.equals(await fullRes.body()), dir + ' full original diagram');
+      }
       const files = await readdir(new URL(dir + '/render/', examples));
       for (const lang of ['d2', 'graphviz', 'mermaid', 'plantuml']) {
         await leftLang.selectOption(lang);

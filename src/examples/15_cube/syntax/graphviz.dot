@@ -1,0 +1,46 @@
+digraph Timer {
+  graph [rankdir=TB, overlap=false, sep="+6"]
+  // Fill colors identify the layers in both layouts.
+  labelloc=t
+  label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3" CELLPADDING="5">
+      <TR>
+        <TD BGCOLOR="#f0fdf4">Presentation layer</TD>
+        <TD BGCOLOR="#ede9fe">Domain logic</TD>
+        <TD BGCOLOR="#fef3c7">Rendering layer</TD>
+        <TD BGCOLOR="#fce7f3">Data layer</TD>
+      </TR>
+    </TABLE>
+  >
+  node [shape=box, style=filled, fillcolor=white]
+  user [label="User", shape=ellipse, fillcolor="#e0f2fe"]
+
+  subgraph presentation {
+    node [fillcolor="#f0fdf4"]
+    display [label="Timer display"]
+    panel [label="Stats panel"]
+  }
+  subgraph logic {
+    node [fillcolor="#ede9fe"]
+    engine [label="Timer engine"]
+    session [label="Session manager"]
+    stats [label="Statistics computer"]
+  }
+  subgraph rendering {
+    node [fillcolor="#fef3c7"]
+    charts [label="Chart.js charts"]
+  }
+  subgraph data {
+    node [fillcolor="#fce7f3"]
+    storage [label="LocalStorage", shape=cylinder]
+  }
+
+  user -> display [label="Space / click"]
+  display -> engine [label="Start / stop"]
+  panel -> charts [label="View charts"]
+  engine -> stats [label="Record solve"]
+  session -> stats [label="Filter by session"]
+  engine -> storage [label="Save solve"]
+  stats -> storage [label="Read solves"]
+  stats -> charts [label="Update data"]
+}

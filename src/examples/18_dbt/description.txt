@@ -1,0 +1,1 @@
+Follow the connections from Claude, Cursor and other MCP clients to two servers. The dbt MCP server exposes nine tool families, while a second server provides its own tools. D2 connects the server to every member of the Tools group with one wildcard.

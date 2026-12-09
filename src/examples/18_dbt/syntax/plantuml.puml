@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+rectangle "MCP Clients" as clients {
+  rectangle "Claude" as claude
+  rectangle "Cursor" as cursor
+  rectangle "Any MCP client" as any_client
+}
+
+rectangle "dbt MCP server" as mcp
+rectangle "Other MCP servers" as other_mcp
+rectangle "Other tools" as other_tools
+
+rectangle "Tools" {
+  rectangle "SQL" as sql
+  rectangle "Semantic Layer" as semantic_layer
+  rectangle "Discovery" as discovery
+  rectangle "dbt CLI" as dbt_cli
+  rectangle "Admin API" as admin_api
+  rectangle "dbt Codegen" as dbt_codegen
+  rectangle "dbt LSP" as dbt_lsp
+  rectangle "Product Docs" as product_docs
+  rectangle "MCP Server Metadata" as metadata
+}
+
+clients -- mcp
+clients -- other_mcp
+other_mcp -- other_tools
+mcp -- sql
+mcp -- semantic_layer
+mcp -- discovery
+mcp -- dbt_cli
+mcp -- admin_api
+mcp -- dbt_codegen
+mcp -- dbt_lsp
+mcp -- product_docs
+mcp -- metadata
+@enduml
