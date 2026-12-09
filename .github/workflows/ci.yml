@@ -6,7 +6,8 @@ concurrency:
 
 jobs:
   ci:
-    runs-on: ubuntu-latest
+    # The pinned Playwright release installs browser dependencies for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     permissions:
       actions: read
       contents: read
