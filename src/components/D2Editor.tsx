@@ -1,8 +1,8 @@
 import type { D2 } from '@d2lang/d2';
 import { useEffect, useRef, useState } from 'react';
 
-function isLayout(layout: string): layout is 'dagre' | 'elk' | 'tala' {
-  return layout === 'dagre' || layout === 'elk' || layout === 'tala';
+function isLayout(layout: string): layout is 'elk' | 'tala' {
+  return layout === 'elk' || layout === 'tala';
 }
 
 type Preview = { layout: string; source: string } & (
