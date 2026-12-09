@@ -22,7 +22,7 @@ entity "Factory Car Support" as factoryCarSupport {
   car : int <<FK>>
 }
 
-factoryCarSupport ||..o{ factory
-factoryCarSupport |o..o{ car
+factoryCarSupport::factory }o.r.o| factory::id
+factoryCarSupport::car }o.l.o| car::id
 
 @enduml
