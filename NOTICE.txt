@@ -1,1 +1,7 @@
 This used the template ts-nextjs-tailwind-starter: https://github.com/theodorusclarence/ts-nextjs-tailwind-starter
+
+The DOT syntax grammar is a JSON conversion of Syntaxes/DOT.plist from
+https://github.com/textmate/graphviz.tmbundle/tree/d1d489f893a0e6ef5d9021bf7dc1ffd08b3f9b90.
+The PlantUML syntax grammar is a JSON conversion of syntaxes/plantuml.yaml-tmLanguage from
+https://github.com/qjebbs/vscode-plantuml/tree/7bc1758ed73dc269f5721d78c6c6c01f461d7cb0.
+Its license is in src/extensions/vscode-plantuml/LICENSE.

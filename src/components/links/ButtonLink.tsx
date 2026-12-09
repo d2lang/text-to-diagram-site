@@ -5,11 +5,11 @@ import clsxm from '@/lib/clsxm';
 import UnstyledLink, { UnstyledLinkProps } from '@/components/links/UnstyledLink';
 
 enum ButtonVariant {
-  'primary',
-  'outline',
-  'ghost',
-  'light',
-  'dark',
+  primary,
+  outline,
+  ghost,
+  light,
+  dark,
 }
 
 type ButtonLinkProps = {
@@ -63,13 +63,13 @@ const ButtonLink = React.forwardRef<HTMLAnchorElement, ButtonLinkProps>(
           ],
           //#endregion  //*======== Variants ===========
           'disabled:cursor-not-allowed',
-          className
+          className,
         )}
       >
         {children}
       </UnstyledLink>
     );
-  }
+  },
 );
 
 export default ButtonLink;

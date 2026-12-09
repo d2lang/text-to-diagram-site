@@ -1,1 +1,1 @@
-An example using containers to group objects and connecting shapes of various nesting levels.
+Group nodes into nested containers and connect nodes across their boundaries.

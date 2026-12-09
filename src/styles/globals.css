@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source(none);
+@config "../../tailwind.config.js";
+@source "../components";
+@source "../pages";
 
 @font-face {
   font-family: 'SourceSansProRegular';
@@ -95,8 +96,16 @@
   }
 
   pre {
-    font-family: SourceCodeProRegular, ui-monospace, SFMono-Regular, Menlo, Monaco,
-      Consolas, Liberation Mono, Courier New, monospace;
+    font-family:
+      SourceCodeProRegular,
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      Liberation Mono,
+      Courier New,
+      monospace;
   }
 
   body,
@@ -129,17 +138,21 @@
   }
   .dots-white {
     background-image: radial-gradient(#ecf0fd 2px, transparent 2%);
-    background-position: 0 0, 20px 20px;
+    background-position:
+      0 0,
+      20px 20px;
     background-size: 20px 20px;
   }
   .dots-blue {
     background-image: radial-gradient(#bccaff 2px, transparent 2%);
-    background-position: 0 0, 100px 100px;
+    background-position:
+      0 0,
+      100px 100px;
     background-size: 100px 100px;
   }
 }
 
-.tippy-content {
+.tooltip {
   background: white;
   border: 1px solid #dee1eb;
   color: #0a0f25;
@@ -153,4 +166,20 @@
 
 strong {
   font-family: SourceSansProSemiBold, Arial, Sans-Serif;
+}
+
+.highlighted-code pre {
+  line-height: 20px;
+  counter-reset: line;
+}
+
+.highlighted-code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  min-width: 2ch;
+  margin-right: 20px;
+  color: #7d8295;
+  text-align: right;
+  user-select: none;
 }

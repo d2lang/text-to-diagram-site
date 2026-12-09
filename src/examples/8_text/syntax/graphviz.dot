@@ -1,12 +1,10 @@
 digraph G {
-   description
-    [label = <<br />
-    <h1>Hope is a good breakfast, but it is a bad supper</h1>
-    <br/>
-    <ul>
-    <li>Look into my eyes and try to forget that you have a Macy\'s charge card!</li>
-    <li>The <b>Tree of Learning</b> bears the noblest fruit, but noble fruit tastes bad.</li>
-    </ul>
+    description [shape=box, label=<
+        <B>Hope is a good breakfast, but it is a bad supper</B><BR/><BR ALIGN="LEFT"/>
+        • Look into my eyes and try to forget that you have a Macy's charge card!<BR ALIGN="LEFT"/>
+        • The <B>Tree of Learning</B> bears the noblest fruit, but noble fruit tastes bad.<BR ALIGN="LEFT"/>
+        There is nothing new under the sun, but there are lots of old things we don't know yet.<BR/>
+        <I>Ambrose Bierce</I>
     >];
-    description -> x
+    description -> x;
 }

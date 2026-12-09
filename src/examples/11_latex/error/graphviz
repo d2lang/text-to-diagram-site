@@ -1,1 +1,1 @@
-Graphviz does not support rendering LaTeX.
+DOT has no built-in LaTeX renderer. An equation can be typeset separately and supplied as a node image.

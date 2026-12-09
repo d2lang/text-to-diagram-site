@@ -15,7 +15,7 @@
 
 [![ci](https://github.com/d2lang/text-to-diagram-site/actions/workflows/ci.yml/badge.svg)](https://github.com/d2lang/text-to-diagram-site/actions/workflows/ci.yml)
 [![daily](https://github.com/d2lang/text-to-diagram-site/actions/workflows/daily.yml/badge.svg)](https://github.com/d2lang/text-to-diagram-site/actions/workflows/daily.yml)
-[![license](https://img.shields.io/github/license/d2lang/text-to-diagram-site?color=9cf)](./LICENSE)
+[![license](https://img.shields.io/github/license/d2lang/text-to-diagram-site?color=9cf)](./LICENSE.txt)
 
 <a href="https://vercel.com/open-source-program"><img alt="Vercel OSS Program" src="https://vercel.com/oss/program-badge-2026.svg" /></a>
 
@@ -33,7 +33,7 @@ popular tools for text-to-diagram.
 
 - D2
 - Mermaid
-- GraphViz
+- Graphviz
 - PlantUML
 
 For completeness, you may want to also evaluate less popular tools/languages. The best
@@ -48,30 +48,33 @@ catalog we've found is
 
 ### Run locally
 
-```sh
-# Only needed first run
-git submodule update --init --recursive
-npx --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile
+Use Node.js 26. From a clean checkout, run:
 
-npx --yes --package=yarn@1.22.22 -- yarn dev
+```sh
+git submodule update --init --recursive
+npm ci
+npm run dev
 ```
+
+Open [localhost:9000](http://localhost:9000). Choose an example, two languages and their layouts. The URL records those choices. Each source has a copy button and a link to a playground. Choose **Edit D2** to render changes locally with the released [D2.js SDK](https://www.npmjs.com/package/@d2lang/d2). Changes in the editor are temporary.
+
+### Test the site
+
+```sh
+npm run format:check
+npm run lint
+npm run typecheck
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser test serves the static export, checks every available SVG against the checked-in render, exercises shared links and runs the D2 editor with all three layouts. To check a deployment, set `SITE_URL`. To include WebKit, install it with Playwright and set `BROWSERS=chromium,webkit`.
 
 ### Production hosting
 
-Vercel builds the `master` branch as a static site for `text-to-diagram.com` and
-`www.text-to-diagram.com`. Use Node.js 24 and Yarn 1.22.22. Initialize both public
-Git submodules before building, then run:
-
-```sh
-git submodule update --init --recursive
-npx --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile
-npx --yes --package=yarn@1.22.22 -- yarn build
-```
-
-The existing build exports `out/`, including `index.html`, `404.html`, the sitemap,
-robots file, and browser assets. The checked-in examples are already rendered;
-production builds do not need D2, Mermaid, Graphviz, or PlantUML. No application
-server or production environment secrets are required.
+Vercel builds the `master` branch for `text-to-diagram.com` and
+`www.text-to-diagram.com`. The build runs `npm ci` followed by `npm run build` and exports `out/`, including the homepage, 404, sitemap, robots file and browser assets. The D2 editor loads the SDK only when opened. The comparison uses checked-in SVGs, so building and serving the site does not require a browser, native diagram tools or application secrets.
 
 Import this repository into the D2 Vercel team as `text-to-diagram`. The
 `vercel.json` settings select **Other** as the framework and `out` as the output.
@@ -106,29 +109,29 @@ CloudFront distribution through a reviewed Terraform change, wait for it to be
 DNS convergence. The AWS deployment job is retired; do not restore it while
 Vercel owns production.
 
-### Adding examples
+### Regenerate the diagrams
 
-Please follow the examples in `src/examples`.
+[Renderer versions](src/constant/renderers.json) are shared by the site and the generation script. The root npm lockfile pins D2.js. D2, Dagre, ELK and TALA run through that SDK with no additional D2 binaries or credentials.
 
-1. Create a folder in `src/examples` with a short name of the example
-1. Add in that folder:
+```sh
+npm run render -- --engine d2
+npm run render -- --engine d2 --example trees
+```
 
-- `description.txt` to describe what the example aims to demonstrate.
-- `render/` for SVG renders
-- `syntax/` for texts
-- If there are languages with errors for this example, `error/`
+For all four languages, install the pinned Graphviz CLI, a Java runtime and the pinned [PlantUML JAR](https://github.com/plantuml/plantuml/releases). Install the separate Mermaid toolchain and its matching Chrome, then regenerate:
 
-1. Create the text for as many languages as you can. It's okay if not totally complete. We
-   or others can fill.
-1. Run `./ci/render.sh` (with the respective tools installed)
+```sh
+npm ci --prefix scripts/renderers
+npm exec --prefix scripts/renderers -- puppeteer browsers install chrome
+export PLANTUML_JAR=/path/to/plantuml.jar
+npm run render
+```
 
-- Pre-requisite tools:
-  - `mermaid-cli` (`mmdc`)
-  - `plantuml`
-  - `graphviz` (`dot`)
-  - `d2`
+A matching `plantuml` executable on your path also works. The separate renderer dependencies keep Chrome out of normal builds. The generated SVGs embed the icons used by the examples and can be viewed without external image requests.
 
-<img alt="CLI render" src="/docs/assets/render.png" />
+### Add an example
+
+Create a numbered directory under `src/examples/`. Include a short `description.txt`, the supported inputs in `syntax/` and the generated SVGs in `render/`. Document an unsupported comparison in `error/<language>` and explain the specific limitation. For examples with image assets, see [the icons example](src/examples/5_icons). Run the renderer and include the updated image imports and outputs in your PR.
 
 ### Adding features
 

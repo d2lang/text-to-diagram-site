@@ -1,0 +1,7 @@
+digraph G {
+    node [shape=box];
+    go [fontname="Courier", label="func add(a, b int) int {\l    return a + b\l}\l"];
+    python [fontname="Courier", label="def add(a, b):\l    return a + b\l"];
+    service -> go;
+    service -> python;
+}

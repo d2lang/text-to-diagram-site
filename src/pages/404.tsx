@@ -8,7 +8,7 @@ import Seo from '@/components/Seo';
 export default function NotFoundPage() {
   return (
     <Layout>
-      <Seo templateTitle='Not Found' />
+      <Seo templateTitle='Page not found' robots='noindex, follow' />
 
       <main>
         <section className='bg-white'>

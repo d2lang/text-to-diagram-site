@@ -2,7 +2,7 @@ name: daily
 on:
   workflow_dispatch:
   schedule:
-    - cron: '42 0 * * *' # daily at 00:42
+    - cron: '42 0 * * *'
 concurrency:
   group: ${{ github.workflow }}
   cancel-in-progress: true
@@ -15,18 +15,21 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
         with:
-          node-version: 24
-      - run: npm install --global yarn@1.22.22
-      - uses: actions/cache@v4
+          submodules: true
+      - uses: actions/setup-node@v7
         with:
-          path: ~/.cache/yarn/v6
-          key: ${{ runner.os }}-yarn-${{ hashFiles('yarn.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-yarn-
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Verify D2.js renders match the checked-in examples
+        run: |
+          npm run render -- --engine d2
+          git diff --exit-code -- src/examples src/lib/imgImports.ts
       - run: COLOR=1 CI_FORCE=1 ./make.sh
         env:
           GITHUB_TOKEN: ${{ github.token }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

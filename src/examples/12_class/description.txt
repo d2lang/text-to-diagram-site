@@ -1,1 +1,1 @@
-Class diagrams show structure (attributes and methods) and relationships of classes. These are common in demonstrating and OOP (object oriented programming) design.
+A class diagram describes the attributes, methods and relationships of classes in an object-oriented design.

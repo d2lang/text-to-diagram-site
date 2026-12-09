@@ -5,7 +5,7 @@ const defaultMeta = {
   title: 'Text to Diagram Tools Comparison | D2 vs Mermaid vs PlantUML vs Graphviz',
   siteName: 'Text to Diagram',
   description:
-    'Compare top text-to-diagram tools: D2, Mermaid, PlantUML & Graphviz. Side-by-side syntax examples, features & renders. Find the best diagramming tool for developers.',
+    'Compare D2, Mermaid, PlantUML and Graphviz side by side. See how each tool draws the same example, switch layouts and edit D2 in your browser.',
   url: 'https://text-to-diagram.com',
   type: 'website',
   robots: 'follow, index',
@@ -27,20 +27,15 @@ export default function Seo(props: SeoProps) {
     ? `${props.templateTitle} | ${meta.siteName}`
     : meta.title;
 
-  // ? Uncomment code below if you want to use default open graph
-  // meta['image'] = openGraph({
-  //   description: meta.description,
-  //   siteName: props.templateTitle ? meta.siteName : meta.title,
-  //   templateTitle: props.templateTitle,
-  // });
+  const pageUrl = new URL(router.pathname, meta.url).href;
 
   return (
     <Head>
       <title>{meta.title}</title>
       <meta name='robots' content={meta.robots} />
       <meta content={meta.description} name='description' />
-      <meta property='og:url' content={`${meta.url}${router.asPath}`} />
-      <link rel='canonical' href={`${meta.url}${router.asPath}`} />
+      <meta property='og:url' content={pageUrl} />
+      <link rel='canonical' href={pageUrl} />
       {/* Open Graph */}
       <meta property='og:type' content={meta.type} />
       <meta property='og:site_name' content={meta.siteName} />
@@ -53,18 +48,7 @@ export default function Seo(props: SeoProps) {
       <meta name='twitter:description' content={meta.description} />
       <meta name='twitter:image' content={meta.image} />
 
-      {/* Additional SEO Meta Tags */}
       <meta name='author' content='D2 project contributors' />
-      <meta
-        name='keywords'
-        content='text to diagram, D2, Mermaid, PlantUML, Graphviz, diagram as code, infrastructure as code, developer tools, diagramming tools comparison'
-      />
-      <meta name='language' content='EN' />
-      <meta name='revisit-after' content='7 days' />
-      <meta name='distribution' content='global' />
-      <meta name='rating' content='general' />
-      <link rel='preconnect' href='https://fonts.googleapis.com' />
-      <link rel='dns-prefetch' href='https://github.com' />
       {meta.date && (
         <>
           <meta property='article:published_time' content={meta.date} />
@@ -93,14 +77,13 @@ export default function Seo(props: SeoProps) {
                 '@id': 'https://text-to-diagram.com/#website',
                 url: 'https://text-to-diagram.com/',
                 name: 'Text to Diagram',
-                description:
-                  'Compare top text-to-diagram tools: D2, Mermaid, PlantUML & Graphviz. Side-by-side syntax examples, features & renders.',
+                description: defaultMeta.description,
                 inLanguage: 'en-US',
               },
               {
                 '@type': 'WebPage',
-                '@id': `https://text-to-diagram.com${router.asPath}#webpage`,
-                url: `https://text-to-diagram.com${router.asPath}`,
+                '@id': `${pageUrl}#webpage`,
+                url: pageUrl,
                 name: meta.title,
                 description: meta.description,
                 isPartOf: {

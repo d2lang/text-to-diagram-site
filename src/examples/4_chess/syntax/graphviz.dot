@@ -18,7 +18,7 @@ digraph G {
 
     // Accusations
     // NOTE: hack to get subgraph edges working
-    hans -> mc [lhead=cluster_0, label="sueing for $100M"];
+    hans -> mc [lhead=cluster_0, label="suing for $100M"];
 
     // Offense
     naka -> hans [label="Accused of cheating on his stream"]

@@ -1,1 +1,1 @@
-State diagrams describe the behavior of a system through state changes.
+A state diagram shows how a system moves between states, from its starting point to a final state.
