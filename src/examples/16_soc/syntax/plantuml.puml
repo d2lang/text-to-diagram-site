@@ -1,0 +1,31 @@
+@startuml
+' SPDX-FileCopyrightText: lowRISC Contributors (COSMIC project).
+' SPDX-License-Identifier: Apache-2.0
+' Adapted from Mocha's system diagram to show the two crossbar paths.
+top to bottom direction
+skinparam shadowing false
+skinparam ArrowColor #45556e
+skinparam RectangleBorderColor #45556e
+
+rectangle Mocha #white {
+  rectangle "CVA6-CHERI" #f4f7fb {
+    rectangle "Frontend" as front
+    rectangle "EX stage" as ex
+    rectangle "Cache subsystem" as cache
+    front <-- cache
+    ex <--> cache
+  }
+  rectangle "AXI crossbar\n64-bit" as axi #e5edf6
+  rectangle "TileLink crossbar\n32-bit" as tl #f6c8dc;line.dashed
+  rectangle SRAM as sram #f6c8dc
+  rectangle "Tag control" as tags #e5edf6
+  rectangle Peripherals as peripherals #f6c8dc;line.dashed
+  cache <--> axi
+  cache <--> tl
+  axi <--> sram
+  axi <--> tags
+  tl <--> peripherals
+}
+rectangle "DRAM\n1 GiB DDR3" as dram #e5edf6;line.dashed
+tags <--> dram
+@enduml

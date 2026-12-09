@@ -133,6 +133,12 @@ A matching `plantuml` executable on your path also works. The separate renderer 
 
 Create a numbered directory under `src/examples/`. Include a short `description.txt`, the supported inputs in `syntax/` and the generated SVGs in `render/`. Document an unsupported comparison in `error/<language>` and explain the specific limitation. For examples with image assets, see [the icons example](src/examples/5_icons). Run the renderer and include the updated image imports and outputs in your PR.
 
+### Add a real project
+
+Use `source.json` to give the gallery card a title and record the upstream project, a link to the original file at a specific revision, its license, and what changed for the comparison. Include the upstream license in `LICENSE.txt` and retain its copyright and attribution notices. All four language examples should show the same relationships.
+
+If the comparison uses an excerpt, keep the complete, self-contained corpus source in `original.d2`. The renderer produces `original.svg` with the source's own layout settings. When the comparison already includes the complete D2 source, the site reuses its existing SVG. Set `originalLayout` in `source.json` if the original uses ELK or TALA. Readers can open the complete SVG or load the full source in the D2 Playground.
+
 ### Adding features
 
 If you think there's a significant feature that people want to compare against, feel free

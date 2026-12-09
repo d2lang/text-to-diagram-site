@@ -1,0 +1,28 @@
+// SPDX-FileCopyrightText: lowRISC Contributors (COSMIC project).
+// SPDX-License-Identifier: Apache-2.0
+// Adapted from Mocha's system diagram to show the two crossbar paths.
+digraph Mocha {
+  graph [rankdir=TB, overlap=voronoi, mode=KK, sep="+10", splines=true, fontname="Helvetica"];
+  node [shape=box, style=filled, color="#45556e", fillcolor="#e5edf6", fontname="Helvetica"];
+  edge [dir=both, len=1.3, color="#45556e", arrowsize=0.7];
+
+  // Label the processor stages directly so both dot and neato retain their context.
+  front [label="CVA6-CHERI\nFrontend"];
+  ex [label="CVA6-CHERI\nEX stage"];
+  cache [label="CVA6-CHERI\nCache subsystem"];
+  axi [label="AXI crossbar\n64-bit"];
+  tl [label="TileLink crossbar\n32-bit", style="filled,dashed", fillcolor="#f6c8dc"];
+  sram [label="SRAM", fillcolor="#f6c8dc"];
+  tags [label="Tag control"];
+  peripherals [label="Peripherals", style="filled,dashed", fillcolor="#f6c8dc"];
+  dram [label="External DRAM\n1 GiB DDR3", style="filled,dashed"];
+
+  front -> cache [dir=back];
+  ex -> cache;
+  cache -> axi;
+  cache -> tl;
+  axi -> sram;
+  axi -> tags;
+  tl -> peripherals;
+  tags -> dram;
+}

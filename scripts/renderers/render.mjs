@@ -124,16 +124,24 @@ try {
       return text;
     };
     const outputs = new Map();
-    const save = (id, svg) => {
+    const standalone = (svg) => {
       assert.match(svg, /<svg\b/);
       // A link may open an external page, but image assets must travel with the SVG.
       assert.doesNotMatch(
         svg,
         /<(?:image|img)\b[^>]*?\s(?:xlink:href|href|src)="(?!data:|#)/i,
       );
-      outputs.set(id + '.svg', svg);
+      return svg;
     };
+    const save = (id, svg) => outputs.set(id + '.svg', standalone(svg));
     if (d2 && has('d2.d2')) {
+      const original = join(cwd, 'original.d2');
+      if (existsSync(original)) {
+        // Preserve the complete project diagram and its own layout settings.
+        const { title } = JSON.parse(readFileSync(join(cwd, 'source.json'), 'utf8'));
+        const svg = await d2.renderSVG(readFileSync(original, 'utf8'), { title });
+        writeFileSync(join(cwd, 'original.svg'), standalone(embed(svg)));
+      }
       for (const layout of ['dagre', 'elk', 'tala']) {
         const title = 'D2 ' + name.replace(/^\d+_/, '') + ' example';
         save(

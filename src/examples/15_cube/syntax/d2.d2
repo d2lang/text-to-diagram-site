@@ -1,0 +1,38 @@
+direction: down
+
+user: User {
+  shape: person
+  style.fill: "#e0f2fe"
+}
+
+presentation: Presentation layer {
+  style.fill: "#f0fdf4"
+  timer: Timer display
+  stats: Stats panel
+}
+
+logic: Domain logic {
+  style.fill: "#ede9fe"
+  timer: Timer engine
+  session: Session manager
+  stats: Statistics computer
+}
+
+rendering: Rendering layer {
+  style.fill: "#fef3c7"
+  charts: Chart.js charts
+}
+
+data: Data layer {
+  style.fill: "#fce7f3"
+  storage: LocalStorage {shape: cylinder}
+}
+
+user -> presentation.timer: Space / click
+presentation.timer -> logic.timer: Start / stop
+presentation.stats -> rendering.charts: View charts
+logic.timer -> logic.stats: Record solve
+logic.session -> logic.stats: Filter by session
+logic.timer -> data.storage: Save solve
+logic.stats -> data.storage: Read solves
+logic.stats -> rendering.charts: Update data

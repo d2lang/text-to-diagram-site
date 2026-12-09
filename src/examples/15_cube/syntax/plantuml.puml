@@ -1,0 +1,28 @@
+@startuml
+actor "User" as user #e0f2fe
+
+rectangle "Presentation layer" as presentation #f0fdf4 {
+  rectangle "Timer display" as display
+  rectangle "Stats panel" as panel
+}
+rectangle "Domain logic" as logic #ede9fe {
+  rectangle "Timer engine" as engine
+  rectangle "Session manager" as session
+  rectangle "Statistics computer" as stats
+}
+rectangle "Rendering layer" as rendering #fef3c7 {
+  rectangle "Chart.js charts" as charts
+}
+rectangle "Data layer" as data #fce7f3 {
+  database "LocalStorage" as storage
+}
+
+user --> display : Space / click
+display --> engine : Start / stop
+panel --> charts : View charts
+engine --> stats : Record solve
+session --> stats : Filter by session
+engine --> storage : Save solve
+stats --> storage : Read solves
+stats --> charts : Update data
+@enduml

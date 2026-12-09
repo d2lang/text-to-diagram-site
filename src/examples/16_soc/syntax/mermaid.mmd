@@ -1,0 +1,25 @@
+%% SPDX-FileCopyrightText: lowRISC Contributors (COSMIC project).
+%% SPDX-License-Identifier: Apache-2.0
+%% Adapted from Mocha's system diagram to show the two crossbar paths.
+flowchart TB
+  subgraph mocha [Mocha]
+    subgraph core [CVA6-CHERI]
+      cache["Cache subsystem"] --> front["Frontend"]
+      ex["EX stage"] <--> cache
+    end
+    cache <--> axi["AXI crossbar<br/>64-bit"]
+    cache <--> tl["TileLink crossbar<br/>32-bit"]
+    axi <--> sram["SRAM"]
+    axi <--> tags["Tag control"]
+    tl <--> peripherals["Peripherals"]
+  end
+  tags <--> dram["DRAM<br/>1 GiB DDR3"]
+
+  classDef cached fill:#e5edf6,stroke:#45556e
+  classDef uncached fill:#f6c8dc,stroke:#45556e
+  classDef oblivious stroke-dasharray:5 4
+  class axi,tags,dram cached
+  class tl,sram,peripherals uncached
+  class tl,peripherals,dram oblivious
+  style mocha fill:#fff,stroke:#8494aa
+  style core fill:#f4f7fb,stroke:#8494aa

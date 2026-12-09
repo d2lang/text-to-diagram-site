@@ -1,3 +1,4 @@
+import { deflateRawSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import { GetStaticProps } from 'next';
@@ -125,6 +126,30 @@ export const getStaticProps: GetStaticProps = async () => {
       render: {},
       error: {},
     };
+    const exampleDir = path.join(root, exampleName);
+    const attribution = path.join(exampleDir, 'source.json');
+    if (fs.existsSync(attribution)) {
+      const source = JSON.parse(fs.readFileSync(attribution, 'utf8'));
+      const original = path.join(exampleDir, 'original.d2');
+      const excerpt = fs.existsSync(original);
+      const full = fs.readFileSync(
+        excerpt ? original : path.join(exampleDir, 'syntax', 'd2.d2'),
+      );
+      const layout = source.originalLayout ?? 'dagre';
+      const params = new URLSearchParams({
+        layout,
+        script: deflateRawSync(full)
+          .toString('base64')
+          .replaceAll('+', '-')
+          .replaceAll('/', '_'),
+      });
+      example.source = {
+        ...source,
+        fullImage: `d2-${name}-${excerpt ? 'original' : layout}`,
+        playground: 'https://play.d2lang.com/?' + params,
+        notice: `https://github.com/d2lang/text-to-diagram-site/blob/master/src/examples/${exampleName}/LICENSE.txt`,
+      };
+    }
     const assetsDir = path.join(root, exampleName, 'assets');
     const manifest = path.join(assetsDir, 'sources.json');
     if (fs.existsSync(manifest)) {

@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: lowRISC Contributors (COSMIC project).
+# SPDX-License-Identifier: Apache-2.0
+# Adapted from Mocha's system diagram to show the two crossbar paths.
+direction: down
+vars.d2-config.pad: 12
+**.style.font-size: 24
+
+classes: {
+  cached: {style.fill: "#e5edf6"}
+  uncached: {style.fill: "#f6c8dc"}
+  oblivious: {style.stroke-dash: 4}
+}
+mocha: Mocha {
+  core: CVA6-CHERI {
+    front: Frontend
+    ex: EX stage
+    cache: Cache subsystem
+    cache -> front
+    ex <-> cache
+  }
+
+  axi: "AXI crossbar\n64-bit" {class: cached}
+  tl: "TileLink crossbar\n32-bit" {class: [uncached; oblivious]}
+  sram: SRAM {class: uncached}
+  tags: Tag control {class: cached}
+  peripherals: Peripherals {class: [uncached; oblivious]}
+
+  core.cache <-> axi
+  core.cache <-> tl
+  axi <-> sram
+  axi <-> tags
+  tl <-> peripherals
+}
+
+dram: "DRAM\n1 GiB DDR3" {class: [cached; oblivious]}
+mocha.tags <-> dram

@@ -1,0 +1,1 @@
+Follow an ice-penetrating radar survey from raw radargrams to a QGIS map. Projected, subsampled flight tracks and ice-thickness points become geometry layers in a regional GeoPackage.

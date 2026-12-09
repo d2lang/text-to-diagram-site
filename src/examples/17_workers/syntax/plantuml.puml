@@ -1,0 +1,41 @@
+@startuml
+' Adapted from Go Queue's worker architecture. Copyright (c) 2021 Bo-Yi Wu (MIT).
+top to bottom direction
+skinparam shadowing false
+skinparam ArrowColor #45556e
+skinparam RectangleBorderColor #45556e
+
+rectangle Service01 #white {
+  rectangle Task01 as in1
+  rectangle "Queue Library" as lib1 #f0fff0 {
+    rectangle Producer as p1 #ffefd5
+  }
+  in1 --> p1 : Enqueue
+}
+rectangle Service02 #white {
+  rectangle Task01 as in2
+  rectangle "Queue Library" as lib2 #f0fff0 {
+    rectangle Producer as p2 #ffefd5
+  }
+  in2 --> p2 : Enqueue
+}
+database "Ring Buffer" as ring #e1eef8
+queue RabbitMQ as rabbit #e1eef8
+p1 --> ring : Store
+p2 --> rabbit : Store
+
+rectangle Worker02 #white {
+  rectangle "Queue Library" as lib3 #f0fff0 {
+    rectangle Consumer as c1 #ffefd5
+  }
+  rectangle "Queue Library" as lib4 #f0fff0 {
+    rectangle Consumer as c2 #ffefd5
+  }
+  rectangle Task01 as t1
+  rectangle Task03 as t3
+  c1 --> t1 : Handle
+  c2 --> t3 : Handle
+}
+ring --> c1 : Fetch
+rabbit --> c2 : Fetch
+@enduml

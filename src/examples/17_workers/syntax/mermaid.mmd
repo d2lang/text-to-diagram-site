@@ -1,0 +1,41 @@
+%% Adapted from Go Queue's worker architecture. Copyright (c) 2021 Bo-Yi Wu (MIT).
+flowchart TB
+  subgraph s1 [Service01]
+    input1["Task01"]
+    subgraph lib1 [Queue Library]
+      p1("Producer")
+    end
+    input1 -->|Enqueue| p1
+  end
+  subgraph s2 [Service02]
+    input2["Task01"]
+    subgraph lib2 [Queue Library]
+      p2("Producer")
+    end
+    input2 -->|Enqueue| p2
+  end
+  p1 -->|Store| ring[(Ring Buffer)]
+  p2 -->|Store| rabbit@{ shape: h-cyl, label: "RabbitMQ" }
+
+  subgraph worker [Worker02]
+    subgraph lib3 [Queue Library]
+      c1("Consumer")
+    end
+    subgraph lib4 [Queue Library]
+      c2("Consumer")
+    end
+    c1 -->|Handle| t1["Task01"]
+    c2 -->|Handle| t3["Task03"]
+  end
+  ring -->|Fetch| c1
+  rabbit -->|Fetch| c2
+
+  classDef endpoint fill:#ffefd5,stroke:#45556e
+  classDef store fill:#e1eef8,stroke:#45556e
+  classDef library fill:#f0fff0,stroke:#8494aa
+  class p1,p2,c1,c2 endpoint
+  class ring,rabbit store
+  class lib1,lib2,lib3,lib4 library
+  style s1 fill:#fff,stroke:#8494aa
+  style s2 fill:#fff,stroke:#8494aa
+  style worker fill:#fff,stroke:#8494aa

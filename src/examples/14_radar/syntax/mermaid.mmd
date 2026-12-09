@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph extract["Extract flight tracks"]
+        radargrams@{ shape: doc, label: "Radargram files" }
+        process{{"Extract and subsample"}}
+        tracks@{ shape: doc, label: "Ground tracks (.csv)" }
+        radargrams --> process --> tracks
+    end
+
+    subgraph index["Build the spatial index"]
+        points@{ shape: doc, label: "Ice-thickness points" }
+        metadata[("Regional GeoPackage")]
+        build{{"Create GeoPackage index"}}
+        indexed[("GeoPackage with geometry")]
+        points --> build
+        metadata --> build --> indexed
+    end
+
+    subgraph map["Style for QGIS"]
+        styleLayers{{"Style map layers"}}
+        layers@{ shape: doc, label: "QGIS layer definition (.qlr)" }
+        styleLayers --> layers
+    end
+
+    tracks --> build
+    indexed --> styleLayers
+    style extract fill:#f0e8f4
+    style index fill:#f4e8e0
+    style map fill:#e0f0e8

@@ -1,0 +1,44 @@
+graph dbt_mcp {
+  graph [rankdir=LR, overlap=vpsc, sep="+16", splines=true];
+  node [shape=box, style=rounded];
+
+  clients [shape=plain, label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="5" CELLPADDING="5">
+      <TR><TD BORDER="0"><B>MCP Clients</B></TD></TR>
+      <TR><TD>Claude</TD></TR>
+      <TR><TD>Cursor</TD></TR>
+      <TR><TD>Any MCP client</TD></TR>
+    </TABLE>
+  >];
+  mcp [label="dbt MCP server"];
+  other_mcp [label="Other MCP servers"];
+  other_tools [label="Other tools"];
+
+  tools [shape=plain, label=<
+    <TABLE BORDER="1" CELLBORDER="1" CELLSPACING="5" CELLPADDING="5">
+      <TR><TD BORDER="0"><B>Tools</B></TD></TR>
+      <TR><TD PORT="sql">SQL</TD></TR>
+      <TR><TD PORT="semantic_layer">Semantic Layer</TD></TR>
+      <TR><TD PORT="discovery">Discovery</TD></TR>
+      <TR><TD PORT="dbt_cli">dbt CLI</TD></TR>
+      <TR><TD PORT="admin_api">Admin API</TD></TR>
+      <TR><TD PORT="dbt_codegen">dbt Codegen</TD></TR>
+      <TR><TD PORT="dbt_lsp">dbt LSP</TD></TR>
+      <TR><TD PORT="product_docs">Product Docs</TD></TR>
+      <TR><TD PORT="metadata">MCP Server Metadata</TD></TR>
+    </TABLE>
+  >];
+
+  clients -- mcp;
+  clients -- other_mcp;
+  other_mcp -- other_tools;
+  mcp -- tools:sql:w;
+  mcp -- tools:semantic_layer:w;
+  mcp -- tools:discovery:w;
+  mcp -- tools:dbt_cli:w;
+  mcp -- tools:admin_api:w;
+  mcp -- tools:dbt_codegen:w;
+  mcp -- tools:dbt_lsp:w;
+  mcp -- tools:product_docs:w;
+  mcp -- tools:metadata:w;
+}

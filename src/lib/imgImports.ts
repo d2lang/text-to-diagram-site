@@ -122,6 +122,55 @@ import mermaid_state_dagre from '@/examples/13_state/render/mermaid_dagre.svg';
 import mermaid_state_elk from '@/examples/13_state/render/mermaid_elk.svg';
 import plantuml_state_dot from '@/examples/13_state/render/plantuml_dot.svg';
 
+import d2_radar_dagre from '@/examples/14_radar/render/d2_dagre.svg';
+import d2_radar_elk from '@/examples/14_radar/render/d2_elk.svg';
+import d2_radar_tala from '@/examples/14_radar/render/d2_tala.svg';
+import graphviz_radar_dot from '@/examples/14_radar/render/graphviz_dot.svg';
+import graphviz_radar_neato from '@/examples/14_radar/render/graphviz_neato.svg';
+import mermaid_radar_dagre from '@/examples/14_radar/render/mermaid_dagre.svg';
+import mermaid_radar_elk from '@/examples/14_radar/render/mermaid_elk.svg';
+import plantuml_radar_dot from '@/examples/14_radar/render/plantuml_dot.svg';
+import d2_radar_original from '@/examples/14_radar/original.svg';
+
+import d2_cube_dagre from '@/examples/15_cube/render/d2_dagre.svg';
+import d2_cube_elk from '@/examples/15_cube/render/d2_elk.svg';
+import d2_cube_tala from '@/examples/15_cube/render/d2_tala.svg';
+import graphviz_cube_dot from '@/examples/15_cube/render/graphviz_dot.svg';
+import graphviz_cube_neato from '@/examples/15_cube/render/graphviz_neato.svg';
+import mermaid_cube_dagre from '@/examples/15_cube/render/mermaid_dagre.svg';
+import mermaid_cube_elk from '@/examples/15_cube/render/mermaid_elk.svg';
+import plantuml_cube_dot from '@/examples/15_cube/render/plantuml_dot.svg';
+import d2_cube_original from '@/examples/15_cube/original.svg';
+
+import d2_soc_dagre from '@/examples/16_soc/render/d2_dagre.svg';
+import d2_soc_elk from '@/examples/16_soc/render/d2_elk.svg';
+import d2_soc_tala from '@/examples/16_soc/render/d2_tala.svg';
+import graphviz_soc_dot from '@/examples/16_soc/render/graphviz_dot.svg';
+import graphviz_soc_neato from '@/examples/16_soc/render/graphviz_neato.svg';
+import mermaid_soc_dagre from '@/examples/16_soc/render/mermaid_dagre.svg';
+import mermaid_soc_elk from '@/examples/16_soc/render/mermaid_elk.svg';
+import plantuml_soc_dot from '@/examples/16_soc/render/plantuml_dot.svg';
+import d2_soc_original from '@/examples/16_soc/original.svg';
+
+import d2_workers_dagre from '@/examples/17_workers/render/d2_dagre.svg';
+import d2_workers_elk from '@/examples/17_workers/render/d2_elk.svg';
+import d2_workers_tala from '@/examples/17_workers/render/d2_tala.svg';
+import graphviz_workers_dot from '@/examples/17_workers/render/graphviz_dot.svg';
+import graphviz_workers_neato from '@/examples/17_workers/render/graphviz_neato.svg';
+import mermaid_workers_dagre from '@/examples/17_workers/render/mermaid_dagre.svg';
+import mermaid_workers_elk from '@/examples/17_workers/render/mermaid_elk.svg';
+import plantuml_workers_dot from '@/examples/17_workers/render/plantuml_dot.svg';
+import d2_workers_original from '@/examples/17_workers/original.svg';
+
+import d2_dbt_dagre from '@/examples/18_dbt/render/d2_dagre.svg';
+import d2_dbt_elk from '@/examples/18_dbt/render/d2_elk.svg';
+import d2_dbt_tala from '@/examples/18_dbt/render/d2_tala.svg';
+import graphviz_dbt_dot from '@/examples/18_dbt/render/graphviz_dot.svg';
+import graphviz_dbt_neato from '@/examples/18_dbt/render/graphviz_neato.svg';
+import mermaid_dbt_dagre from '@/examples/18_dbt/render/mermaid_dagre.svg';
+import mermaid_dbt_elk from '@/examples/18_dbt/render/mermaid_elk.svg';
+import plantuml_dbt_dot from '@/examples/18_dbt/render/plantuml_dot.svg';
+
 export function getImage(id: string) {
   switch (id.toLowerCase()) {
     case 'd2-basic-dagre':
@@ -351,5 +400,98 @@ export function getImage(id: string) {
       return mermaid_state_elk;
     case 'plantuml-state-dot':
       return plantuml_state_dot;
+
+    case 'd2-radar-dagre':
+      return d2_radar_dagre;
+    case 'd2-radar-elk':
+      return d2_radar_elk;
+    case 'd2-radar-tala':
+      return d2_radar_tala;
+    case 'graphviz-radar-dot':
+      return graphviz_radar_dot;
+    case 'graphviz-radar-neato':
+      return graphviz_radar_neato;
+    case 'mermaid-radar-dagre':
+      return mermaid_radar_dagre;
+    case 'mermaid-radar-elk':
+      return mermaid_radar_elk;
+    case 'plantuml-radar-dot':
+      return plantuml_radar_dot;
+    case 'd2-radar-original':
+      return d2_radar_original;
+
+    case 'd2-cube-dagre':
+      return d2_cube_dagre;
+    case 'd2-cube-elk':
+      return d2_cube_elk;
+    case 'd2-cube-tala':
+      return d2_cube_tala;
+    case 'graphviz-cube-dot':
+      return graphviz_cube_dot;
+    case 'graphviz-cube-neato':
+      return graphviz_cube_neato;
+    case 'mermaid-cube-dagre':
+      return mermaid_cube_dagre;
+    case 'mermaid-cube-elk':
+      return mermaid_cube_elk;
+    case 'plantuml-cube-dot':
+      return plantuml_cube_dot;
+    case 'd2-cube-original':
+      return d2_cube_original;
+
+    case 'd2-soc-dagre':
+      return d2_soc_dagre;
+    case 'd2-soc-elk':
+      return d2_soc_elk;
+    case 'd2-soc-tala':
+      return d2_soc_tala;
+    case 'graphviz-soc-dot':
+      return graphviz_soc_dot;
+    case 'graphviz-soc-neato':
+      return graphviz_soc_neato;
+    case 'mermaid-soc-dagre':
+      return mermaid_soc_dagre;
+    case 'mermaid-soc-elk':
+      return mermaid_soc_elk;
+    case 'plantuml-soc-dot':
+      return plantuml_soc_dot;
+    case 'd2-soc-original':
+      return d2_soc_original;
+
+    case 'd2-workers-dagre':
+      return d2_workers_dagre;
+    case 'd2-workers-elk':
+      return d2_workers_elk;
+    case 'd2-workers-tala':
+      return d2_workers_tala;
+    case 'graphviz-workers-dot':
+      return graphviz_workers_dot;
+    case 'graphviz-workers-neato':
+      return graphviz_workers_neato;
+    case 'mermaid-workers-dagre':
+      return mermaid_workers_dagre;
+    case 'mermaid-workers-elk':
+      return mermaid_workers_elk;
+    case 'plantuml-workers-dot':
+      return plantuml_workers_dot;
+    case 'd2-workers-original':
+      return d2_workers_original;
+
+    case 'd2-dbt-dagre':
+      return d2_dbt_dagre;
+    case 'd2-dbt-elk':
+      return d2_dbt_elk;
+    case 'd2-dbt-tala':
+      return d2_dbt_tala;
+    case 'graphviz-dbt-dot':
+      return graphviz_dbt_dot;
+    case 'graphviz-dbt-neato':
+      return graphviz_dbt_neato;
+    case 'mermaid-dbt-dagre':
+      return mermaid_dbt_dagre;
+    case 'mermaid-dbt-elk':
+      return mermaid_dbt_elk;
+    case 'plantuml-dbt-dot':
+      return plantuml_dbt_dot;
   }
 }

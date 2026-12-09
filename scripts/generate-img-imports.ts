@@ -76,6 +76,15 @@ function generateImgImports(): void {
       content.switchCases.push(`      return ${importName};`);
     });
 
+    if (fs.existsSync(path.join(EXAMPLES_DIR, dir, 'original.d2'))) {
+      const id = `d2_${exampleName}_original`;
+      content.imports.push(`import ${id} from '@/examples/${dir}/original.svg';`);
+      content.switchCases.push(
+        `    case 'd2-${exampleName}-original':`,
+        `      return ${id};`,
+      );
+    }
+
     // Add a newline for readability
     content.imports.push('');
     content.switchCases.push('');

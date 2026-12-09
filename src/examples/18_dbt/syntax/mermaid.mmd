@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph clients["MCP Clients"]
+    direction TB
+    claude("Claude")
+    cursor("Cursor")
+    any_client("Any MCP client")
+  end
+
+  mcp("dbt MCP server")
+  other_mcp("Other MCP servers")
+  other_tools("Other tools")
+
+  subgraph tools["Tools"]
+    sql("SQL")
+    semantic_layer("Semantic Layer")
+    discovery("Discovery")
+    dbt_cli("dbt CLI")
+    admin_api("Admin API")
+    dbt_codegen("dbt Codegen")
+    dbt_lsp("dbt LSP")
+    product_docs("Product Docs")
+    metadata("MCP Server Metadata")
+  end
+
+  clients --- mcp
+  clients --- other_mcp
+  other_mcp --- other_tools
+  mcp --- sql & semantic_layer & discovery & dbt_cli & admin_api
+  mcp --- dbt_codegen & dbt_lsp & product_docs & metadata

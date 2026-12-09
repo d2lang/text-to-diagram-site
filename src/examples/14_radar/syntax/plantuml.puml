@@ -1,0 +1,28 @@
+@startuml
+rectangle "Extract flight tracks" as extract #f0e8f4 {
+  file "Radargram files" as radargrams
+  hexagon "Extract and subsample" as process
+  file "Ground tracks (.csv)" as tracks
+  radargrams --> process
+  process --> tracks
+}
+
+rectangle "Build the spatial index" as index #f4e8e0 {
+  file "Ice-thickness points" as points
+  database "Regional GeoPackage" as metadata
+  hexagon "Create GeoPackage index" as build
+  database "GeoPackage with geometry" as indexed
+  points --> build
+  metadata --> build
+  build --> indexed
+}
+
+rectangle "Style for QGIS" as map_stage #e0f0e8 {
+  hexagon "Style map layers" as style_layers
+  file "QGIS layer definition (.qlr)" as layers
+  style_layers --> layers
+}
+
+tracks --> build
+indexed --> style_layers
+@enduml

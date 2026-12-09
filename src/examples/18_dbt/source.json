@@ -1,0 +1,8 @@
+{
+  "title": "dbt MCP server",
+  "project": "dbt-labs/dbt-mcp",
+  "url": "https://github.com/dbt-labs/dbt-mcp/blob/17b9bf83bc375ae3632e2a93d52304e12e80869f/docs/diagram.d2",
+  "license": "Apache-2.0",
+  "adaptation": "The D2 source is unchanged. The other examples translate its client group, two servers, nine dbt tool families and undirected connections.",
+  "originalLayout": "elk"
+}

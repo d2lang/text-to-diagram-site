@@ -1,0 +1,43 @@
+digraph Radar {
+  graph [rankdir=TB, overlap=false, sep="+6"]
+  // Fill colors identify the stages in both layouts.
+  labelloc=t
+  label=<
+    <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="3" CELLPADDING="5">
+      <TR>
+        <TD BGCOLOR="#f0e8f4">Extract flight tracks</TD>
+        <TD BGCOLOR="#f4e8e0">Build the spatial index</TD>
+        <TD BGCOLOR="#e0f0e8">Style for QGIS</TD>
+      </TR>
+    </TABLE>
+  >
+  node [style=filled, fillcolor=white]
+
+  subgraph extract {
+    node [fillcolor="#f0e8f4"]
+    radargrams [label="Radargram files", shape=note]
+    process [label="Extract and subsample", shape=hexagon]
+    tracks [label="Ground tracks (.csv)", shape=note]
+    radargrams -> process -> tracks
+  }
+
+  subgraph index {
+    node [fillcolor="#f4e8e0"]
+    points [label="Ice-thickness points", shape=note]
+    metadata [label="Regional GeoPackage", shape=cylinder]
+    build [label="Create GeoPackage index", shape=hexagon]
+    indexed [label="GeoPackage with geometry", shape=cylinder]
+    points -> build
+    metadata -> build -> indexed
+  }
+
+  subgraph map {
+    node [fillcolor="#e0f0e8"]
+    style_layers [label="Style map layers", shape=hexagon]
+    layers [label="QGIS layer definition (.qlr)", shape=note]
+    style_layers -> layers
+  }
+
+  tracks -> build
+  indexed -> style_layers
+}

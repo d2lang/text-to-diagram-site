@@ -17,6 +17,16 @@ import Link from '~/svg/link.svg';
 
 export type Example = {
   name: string;
+  source?: {
+    title: string;
+    project: string;
+    url: string;
+    license: string;
+    adaptation: string;
+    fullImage: string;
+    playground: string;
+    notice: string;
+  };
   description: string;
   syntax: Record<string, string>;
   assets?: Record<string, string>;
@@ -25,8 +35,9 @@ export type Example = {
   error: Record<string, string>;
 };
 
-const exampleTitle = (name: string) =>
-  (({ wiiu: 'Wii U', latex: 'LaTeX' }) as Record<string, string>)[name] ??
+const exampleTitle = ({ name, source }: Example) =>
+  source?.title ??
+  ({ wiiu: 'Wii U', latex: 'LaTeX' } as Record<string, string>)[name] ??
   name.charAt(0).toUpperCase() + name.slice(1);
 
 const languages: Record<string, { link: string; description: string }> = {
@@ -111,7 +122,7 @@ function Comparison({
   const choices = LayoutOrder.filter((name) => example.render[lang]?.[name]);
   const layout = selected(choices, requestedLayout);
   const src = layout && getImage(example.render[lang][layout]);
-  const caption = `${exampleTitle(example.name)} rendered by ${getCanonicalName(lang)} with ${LayoutCapitalizedNames[layout]}`;
+  const caption = `${exampleTitle(example)} rendered by ${getCanonicalName(lang)} with ${LayoutCapitalizedNames[layout]}`;
   return (
     <section
       aria-label={`Comparison ${index}`}
@@ -149,9 +160,16 @@ function Comparison({
         <>
           <div className='min-w-0 overflow-auto border-b border-steel-200 p-4'>
             {example.syntax[lang] && (
-              <CodeBlock html={example.highlighted[lang]}>
-                {example.syntax[lang]}
-              </CodeBlock>
+              <div
+                className='max-h-80 overflow-auto'
+                tabIndex={0}
+                role='region'
+                aria-label={`${getCanonicalName(lang)} source`}
+              >
+                <CodeBlock html={example.highlighted[lang]}>
+                  {example.syntax[lang]}
+                </CodeBlock>
+              </div>
             )}
             {example.syntax[lang] && (
               <SourceActions
@@ -163,7 +181,15 @@ function Comparison({
           </div>
           <div className='flex min-w-0 items-center justify-center p-4 text-center text-steel-800'>
             {src ? (
-              <img className='w-full' src={src} alt={caption} />
+              <a
+                href={src}
+                target='_blank'
+                rel='noreferrer'
+                title='Open full-size SVG'
+                className='block w-full'
+              >
+                <img className='w-full' src={src} alt={caption} />
+              </a>
             ) : (
               <p>{example.error[lang] || 'No example is available for this language.'}</p>
             )}
@@ -182,17 +208,17 @@ export default function Comparisons({ examples }: { examples: Example[] }) {
     'basic',
   );
   const example = examples.find((e) => e.name === exampleName) ?? examples[0];
-  const container = React.useRef<HTMLDivElement>(null);
+  const description = React.useRef<HTMLParagraphElement>(null);
   React.useEffect(() => {
     if (
       new URLSearchParams(window.location.search).has('example') &&
       !window.location.hash
     )
-      container.current?.scrollIntoView();
+      description.current?.scrollIntoView();
   }, []);
 
   return (
-    <div ref={container}>
+    <div>
       <div className='mb-4 mt-4 flex flex-col items-center'>
         <h2>Which diagramming tool is right for you?</h2>
         <p className='mt-4 text-steel-800'>
@@ -200,27 +226,111 @@ export default function Comparisons({ examples }: { examples: Example[] }) {
         </p>
       </div>
       <div className='mb-8 rounded-md bg-steel-50 p-4'>
-        <div id='choices' className='grid grid-cols-3 gap-2 mobile:grid-cols-4'>
-          {examples.map((e) => (
-            <button
-              key={e.name}
-              type='button'
-              aria-pressed={e.name === example.name}
-              className={
-                'h-12 rounded-md font-primary-medium ' +
-                (e.name === example.name
-                  ? 'border border-blue-300 bg-white text-steel-900'
-                  : 'cursor-pointer bg-steel-100 text-steel-550')
-              }
-              onClick={() => changeComparison({ example: e.name })}
-            >
-              {exampleTitle(e.name)}
-            </button>
-          ))}
+        <div id='choices'>
+          <h3 className='mb-2 text-left text-lg'>Diagram basics</h3>
+          <div className='grid grid-cols-3 gap-2 mobile:grid-cols-4'>
+            {examples
+              .filter((e) => !e.source)
+              .map((e) => (
+                <button
+                  key={e.name}
+                  type='button'
+                  aria-pressed={e.name === example.name}
+                  className={
+                    'h-12 rounded-md font-primary-medium ' +
+                    (e.name === example.name
+                      ? 'border border-blue-300 bg-white text-steel-900'
+                      : 'cursor-pointer bg-steel-100 text-steel-550')
+                  }
+                  onClick={() => changeComparison({ example: e.name })}
+                >
+                  {exampleTitle(e)}
+                </button>
+              ))}
+          </div>
+          <h3 className='mb-2 mt-5 text-left text-lg'>Real projects</h3>
+          <div className='grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5'>
+            {examples
+              .filter((e) => e.source)
+              .map((e) => (
+                <button
+                  key={e.name}
+                  type='button'
+                  aria-pressed={e.name === example.name}
+                  aria-label={exampleTitle(e)}
+                  onClick={() => changeComparison({ example: e.name })}
+                  className={
+                    'min-w-0 cursor-pointer rounded-md border bg-white p-2 text-left hover:border-blue-300 ' +
+                    (e.name === example.name
+                      ? 'border-blue-600 ring-1 ring-blue-600'
+                      : 'border-steel-200')
+                  }
+                >
+                  <img
+                    alt=''
+                    width='160'
+                    height='76'
+                    loading='lazy'
+                    className='h-20 w-full object-contain'
+                    src={getImage(e.render.d2.tala)}
+                  />
+                  <span className='mt-1 block font-primary-medium text-steel-900'>
+                    {exampleTitle(e)}
+                  </span>
+                </button>
+              ))}
+          </div>
         </div>
-        <p id='description' className='mt-4 text-left text-steel-800'>
-          <strong>{exampleTitle(example.name)}</strong> · {example.description}
+        <p
+          id='description'
+          ref={description}
+          className='mt-4 scroll-mt-4 text-left text-steel-800'
+        >
+          <strong>{exampleTitle(example)}</strong> · {example.description}
         </p>
+        {example.source && (
+          <div className='mt-2 text-left text-sm text-steel-800' id='project-source'>
+            <p>{example.source.adaptation}</p>
+            <p className='mt-1'>
+              From{' '}
+              <a
+                href={example.source.url}
+                target='_blank'
+                rel='noreferrer'
+                className='text-blue-600 underline'
+              >
+                {example.source.project}
+              </a>{' '}
+              ·{' '}
+              <a
+                href={example.source.notice}
+                target='_blank'
+                rel='noreferrer'
+                className='text-blue-600 underline'
+              >
+                {example.source.license}
+              </a>
+            </p>
+            <div className='mt-3 flex flex-wrap gap-x-4 gap-y-2'>
+              <a
+                href={getImage(example.source.fullImage)}
+                target='_blank'
+                rel='noreferrer'
+                className='font-primary-medium text-blue-600 underline'
+              >
+                View complete diagram
+              </a>
+              <a
+                href={example.source.playground}
+                target='_blank'
+                rel='noreferrer'
+                className='font-primary-medium text-blue-600 underline'
+              >
+                Edit complete diagram in D2 Playground
+              </a>
+            </div>
+          </div>
+        )}
       </div>
       <div id='comparisons' className='mb-16 grid grid-cols-1 gap-6 sm:grid-cols-2'>
         {['a', 'b'].map((side, i) => {

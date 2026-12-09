@@ -1,0 +1,7 @@
+{
+  "title": "Queue workers",
+  "project": "Go Queue",
+  "url": "https://github.com/golang-queue/queue/blob/2a79b8aac36eaca758ff4f5412fcb485b027dd58/images/flow-03.d2",
+  "license": "MIT",
+  "adaptation": "Follows one task from each producer service into Worker02. It keeps the ring buffer and RabbitMQ routes and omits the other worker, handlers and optional stores."
+}
