@@ -1,1 +1,1 @@
-An example of the most basic diagramming functions: create a box, give it a label, connect it to another box, label that connection. It also demonstrates shorthand ID substitution, if it exists in the syntax.
+Create two nodes, give them labels, and connect them with a labeled arrow. Compare how each language uses node identifiers and display text.

@@ -1,0 +1,5 @@
+@startuml
+rectangle plankton
+rectangle "<latex>\lim_{h \to 0} \frac{f(x+h)-f(x)}{h}</latex>" as formula
+plankton --> formula : will steal
+@enduml

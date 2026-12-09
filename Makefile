@@ -1,23 +1,16 @@
 .POSIX:
 
-.PHONY: all
-all: fmt build
-ifndef CI
-all: gen
-endif
-
-.PHONY: fmt
-fmt: node_modules
-	prefix "$@" ./ci/sub/bin/fmt.sh
-.PHONY: gen
+.PHONY: all check fmt gen build install
+all: build
+check:
+	npm run format:check
+	npm run lint
+	npm run typecheck
+fmt:
+	npm run format
 gen:
-	prefix "$@" ./ci/render.sh
-.PHONY: build
-build: node_modules
-	prefix "$@" yarn build
-ifndef CI
-build: gen
-endif
-.PHONY: node_modules
-node_modules:
-	prefix "$@" yarn $${CI:+--immutable} $${CI:+--immutable-cache}
+	npm run render
+build: check
+	npm run build
+install:
+	npm ci

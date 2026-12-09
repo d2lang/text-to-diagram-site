@@ -5,11 +5,12 @@ export const GRAPHVIZ_LANG = 'graphviz';
 
 export const LangNames = [D2_LANG, PLANTUML_LANG, MERMAID_LANG, GRAPHVIZ_LANG];
 
-export const LayoutOrder = ['tala', 'dot', 'dagre', 'neato', 'elk'];
+export const LayoutOrder = ['tala', 'dot', 'dagre', 'neato', 'elk', 'sequence'];
 export const LayoutCapitalizedNames: Record<string, string> = {
   tala: 'TALA',
-  dot: 'DOT',
+  dot: 'dot',
+  sequence: 'Sequence',
   dagre: 'Dagre',
-  neato: 'Neato',
+  neato: 'neato',
   elk: 'ELK',
 };

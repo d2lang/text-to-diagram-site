@@ -1,1 +1,1 @@
-The best part of UML. Sequence diagrams are a clear way of showing a sequence of interactions between multiple actors.
+A sequence diagram orders messages between participants along a timeline. Compare activation bars and responses. The timeline determines message order regardless of the selected D2 layout engine.

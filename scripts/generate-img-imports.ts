@@ -64,7 +64,7 @@ function generateImgImports(): void {
 
       // Generate import statement
       content.imports.push(
-        `import ${importName} from '@/examples/${dir}/render/${svgFile}';`
+        `import ${importName} from '@/examples/${dir}/render/${svgFile}';`,
       );
 
       // Generate export statement
@@ -86,7 +86,6 @@ function generateImgImports(): void {
 
   // Generate the complete file content
   const fileContent = `// Auto-generated file - do not edit manually
-// Generated on: ${new Date().toISOString()}
 // This file contains all image imports from the examples render directories
 
 ${content.imports.join('\n')}
@@ -103,7 +102,7 @@ ${content.switchCases.join('\n')}
   console.log(`✅ Generated ${OUTPUT_FILE}`);
   console.log(`📊 Total imports: ${content.imports.filter((imp) => imp.trim()).length}`);
   console.log(
-    `📊 Total switch cases: ${content.switchCases.filter((case_) => case_.trim()).length}`
+    `📊 Total switch cases: ${content.switchCases.filter((case_) => case_.trim()).length}`,
   );
 }
 

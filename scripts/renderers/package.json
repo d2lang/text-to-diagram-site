@@ -1,0 +1,9 @@
+{
+  "name": "text-to-diagram-example-renderers",
+  "private": true,
+  "dependencies": {
+    "@mermaid-js/mermaid-cli": "12.2.0",
+    "mermaid": "12.4.1",
+    "puppeteer": "25.19.0"
+  }
+}

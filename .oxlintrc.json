@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "nextjs"],
+  "categories": {
+    "correctness": "error"
+  },
+  "ignorePatterns": [
+    ".next/",
+    "out/",
+    "ci/sub/",
+    "src/extensions/",
+    "scripts/renderers/node_modules/"
+  ],
+  "rules": {
+    "nextjs/no-img-element": "off"
+  }
+}

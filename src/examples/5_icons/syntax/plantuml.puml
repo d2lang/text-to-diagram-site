@@ -1,10 +1,9 @@
 @startuml
 
-!define AWSPuml https://raw.githubusercontent.com/awslabs/aws-icons-for-plantuml/v14.0/dist
-!include AWSPuml/AWSCommon.puml
-!include AWSPuml/InternetOfThings/IoTRule.puml
-!include AWSPuml/Analytics/KinesisDataStreams.puml
-!include AWSPuml/ApplicationIntegration/SimpleQueueService.puml
+!include <awslib/AWSCommon>
+!include <awslib/InternetOfThings/IoTRule>
+!include <awslib/Analytics/KinesisDataStreams>
+!include <awslib/ApplicationIntegration/SimpleQueueService>
 
 agent "Published Event" as event #fff
 

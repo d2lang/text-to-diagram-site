@@ -38,3 +38,12 @@ yarn-error.log*
 CHANGELOG.md
 
 src/extensions/d2-vscode
+ci/sub
+src/extensions
+src/examples
+package-lock.json
+scripts/renderers/package-lock.json
+work
+
+/public/highlight/
+next-env.d.ts

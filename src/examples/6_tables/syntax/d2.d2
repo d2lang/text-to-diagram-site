@@ -1,7 +1,7 @@
 car: {
-  shape: sql_table
+  shape: sql-table
 
-  id: int {constraint: primary_key}
+  id: int {constraint: primary-key}
   last_updated: timestamp with time zone
 
   make: string
@@ -10,20 +10,20 @@ car: {
 }
 
 factory: {
-  shape: sql_table
+  shape: sql-table
 
-  id: int {constraint: primary_key}
+  id: int {constraint: primary-key}
 
   country: string
 }
 
 factory_car_support: {
-  shape: sql_table
+  shape: sql-table
 
-  id: int {constraint: primary_key}
+  id: int {constraint: primary-key}
 
-  factory: int {constraint: foreign_key}
-  car: int {constraint: foreign_key}
+  factory: int {constraint: foreign-key}
+  car: int {constraint: foreign-key}
 }
 
 factory_car_support.factory -> factory.id

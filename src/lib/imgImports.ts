@@ -1,5 +1,4 @@
 // Auto-generated file - do not edit manually
-// Generated on: 2025-09-16T13:04:56.595Z
 // This file contains all image imports from the examples render directories
 
 import d2_basic_dagre from '@/examples/0_basic/render/d2_dagre.svg';
@@ -68,13 +67,14 @@ import plantuml_tables_dot from '@/examples/6_tables/render/plantuml_dot.svg';
 import d2_sequence_dagre from '@/examples/7_sequence/render/d2_dagre.svg';
 import d2_sequence_elk from '@/examples/7_sequence/render/d2_elk.svg';
 import d2_sequence_tala from '@/examples/7_sequence/render/d2_tala.svg';
-import mermaid_sequence_dagre from '@/examples/7_sequence/render/mermaid_dagre.svg';
-import mermaid_sequence_elk from '@/examples/7_sequence/render/mermaid_elk.svg';
-import plantuml_sequence_dot from '@/examples/7_sequence/render/plantuml_dot.svg';
+import mermaid_sequence_sequence from '@/examples/7_sequence/render/mermaid_sequence.svg';
+import plantuml_sequence_sequence from '@/examples/7_sequence/render/plantuml_sequence.svg';
 
 import d2_text_dagre from '@/examples/8_text/render/d2_dagre.svg';
 import d2_text_elk from '@/examples/8_text/render/d2_elk.svg';
 import d2_text_tala from '@/examples/8_text/render/d2_tala.svg';
+import graphviz_text_dot from '@/examples/8_text/render/graphviz_dot.svg';
+import graphviz_text_neato from '@/examples/8_text/render/graphviz_neato.svg';
 import mermaid_text_dagre from '@/examples/8_text/render/mermaid_dagre.svg';
 import mermaid_text_elk from '@/examples/8_text/render/mermaid_elk.svg';
 import plantuml_text_dot from '@/examples/8_text/render/plantuml_dot.svg';
@@ -84,6 +84,9 @@ import d2_code_elk from '@/examples/9_code/render/d2_elk.svg';
 import d2_code_tala from '@/examples/9_code/render/d2_tala.svg';
 import graphviz_code_dot from '@/examples/9_code/render/graphviz_dot.svg';
 import graphviz_code_neato from '@/examples/9_code/render/graphviz_neato.svg';
+import mermaid_code_dagre from '@/examples/9_code/render/mermaid_dagre.svg';
+import mermaid_code_elk from '@/examples/9_code/render/mermaid_elk.svg';
+import plantuml_code_dot from '@/examples/9_code/render/plantuml_dot.svg';
 
 import d2_wiiu_dagre from '@/examples/10_wiiu/render/d2_dagre.svg';
 import d2_wiiu_elk from '@/examples/10_wiiu/render/d2_elk.svg';
@@ -99,6 +102,7 @@ import d2_latex_elk from '@/examples/11_latex/render/d2_elk.svg';
 import d2_latex_tala from '@/examples/11_latex/render/d2_tala.svg';
 import mermaid_latex_dagre from '@/examples/11_latex/render/mermaid_dagre.svg';
 import mermaid_latex_elk from '@/examples/11_latex/render/mermaid_elk.svg';
+import plantuml_latex_dot from '@/examples/11_latex/render/plantuml_dot.svg';
 
 import d2_class_dagre from '@/examples/12_class/render/d2_dagre.svg';
 import d2_class_elk from '@/examples/12_class/render/d2_elk.svg';
@@ -245,12 +249,10 @@ export function getImage(id: string) {
       return d2_sequence_elk;
     case 'd2-sequence-tala':
       return d2_sequence_tala;
-    case 'mermaid-sequence-dagre':
-      return mermaid_sequence_dagre;
-    case 'mermaid-sequence-elk':
-      return mermaid_sequence_elk;
-    case 'plantuml-sequence-dot':
-      return plantuml_sequence_dot;
+    case 'mermaid-sequence-sequence':
+      return mermaid_sequence_sequence;
+    case 'plantuml-sequence-sequence':
+      return plantuml_sequence_sequence;
 
     case 'd2-text-dagre':
       return d2_text_dagre;
@@ -258,6 +260,10 @@ export function getImage(id: string) {
       return d2_text_elk;
     case 'd2-text-tala':
       return d2_text_tala;
+    case 'graphviz-text-dot':
+      return graphviz_text_dot;
+    case 'graphviz-text-neato':
+      return graphviz_text_neato;
     case 'mermaid-text-dagre':
       return mermaid_text_dagre;
     case 'mermaid-text-elk':
@@ -275,6 +281,12 @@ export function getImage(id: string) {
       return graphviz_code_dot;
     case 'graphviz-code-neato':
       return graphviz_code_neato;
+    case 'mermaid-code-dagre':
+      return mermaid_code_dagre;
+    case 'mermaid-code-elk':
+      return mermaid_code_elk;
+    case 'plantuml-code-dot':
+      return plantuml_code_dot;
 
     case 'd2-wiiu-dagre':
       return d2_wiiu_dagre;
@@ -303,6 +315,8 @@ export function getImage(id: string) {
       return mermaid_latex_dagre;
     case 'mermaid-latex-elk':
       return mermaid_latex_elk;
+    case 'plantuml-latex-dot':
+      return plantuml_latex_dot;
 
     case 'd2-class-dagre':
       return d2_class_dagre;

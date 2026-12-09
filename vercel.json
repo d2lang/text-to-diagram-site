@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npx --yes --package=yarn@1.22.22 -- yarn install --frozen-lockfile",
-  "buildCommand": "npx --yes --package=yarn@1.22.22 -- yarn build",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
   "outputDirectory": "out",
   "redirects": [
     {

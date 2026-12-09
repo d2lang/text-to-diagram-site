@@ -41,3 +41,7 @@ sitemap-*.xml
 .make-log
 .changed-files
 .make-log.txt
+
+*.tsbuildinfo
+
+/public/highlight/

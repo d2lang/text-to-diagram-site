@@ -1,1 +1,1 @@
-Support for LaTeX equations make the tool suitable for academic and scientific use cases.
+Typeset a mathematical limit inside a diagram node and connect it to a second node.

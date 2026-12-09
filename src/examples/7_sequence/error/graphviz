@@ -1,1 +1,1 @@
-GraphViz currently does not support sequence diagrams.
+DOT has no sequence-diagram syntax for participants, lifelines or messages. These can be drawn manually as graph elements.

@@ -1,1 +1,1 @@
-Software architecture (partial) of Wii U. Source: https://www.copetti.org/writings/consoles/wiiu
+A partial Wii U architecture diagram, based on Rodrigo Copetti’s analysis at https://www.copetti.org/writings/consoles/wiiu/.

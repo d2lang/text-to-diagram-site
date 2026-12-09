@@ -1,0 +1,7 @@
+flowchart TD
+    go["func add(a, b int) int {<br/>    return a + b<br/>}"]
+    python["def add(a, b):<br/>    return a + b"]
+    classDef code font-family:monospace
+    class go,python code
+    service --> go
+    service --> python
