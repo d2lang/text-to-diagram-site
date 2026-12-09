@@ -65,6 +65,16 @@ async function check(browserName) {
       new URL('/?example=trees&a=mermaid&b=d2&layout_a=elk&layout_b=dagre', base).href,
     );
     assert.equal(res.status(), 200);
+    const archived = await page.request.get(
+      new URL('/_next/static/media/d2_dagre.f83d8ab2.svg', base).href,
+    );
+    assert.equal(archived.status(), 200);
+    assert.ok(
+      (await archived.body()).equals(
+        await readFile(new URL('3_trees/archive/d2_dagre.svg', examples)),
+      ),
+      'Bookmarked Dagre image changed',
+    );
     const left = page.getByRole('region', { name: 'Comparison 1', exact: true });
     const right = page.getByRole('region', { name: 'Comparison 2', exact: true });
     const leftLang = left.getByLabel('First language');
@@ -76,7 +86,12 @@ async function check(browserName) {
     }
     await waitSelection(leftLang, 'mermaid');
     await waitSelection(leftLayout, 'elk');
-    await waitSelection(right.getByLabel('Layout 2'), 'dagre');
+    // A link saved before D2 retired Dagre opens the same example with TALA.
+    await waitSelection(right.getByLabel('Layout 2'), 'tala');
+    assert.equal(
+      await right.getByLabel('Layout 2').locator('option[value="dagre"]').count(),
+      0,
+    );
     await page.waitForFunction(
       () =>
         document.querySelector('section[aria-label="Comparison 1"] img[alt*=" with ELK"]')
@@ -134,6 +149,10 @@ async function check(browserName) {
             .getAttribute('href'),
         );
         assert.equal(editUrl.origin, 'https://play.d2lang.com');
+        assert.equal(
+          editUrl.searchParams.get('layout'),
+          credit.originalLayout === 'elk' ? 'elk' : 'tala',
+        );
         const originalFile = new URL('original.d2', folder);
         const excerpt = existsSync(originalFile);
         const fullSource = await readFile(
@@ -148,7 +167,7 @@ async function check(browserName) {
           new URL(
             excerpt
               ? 'original.svg'
-              : 'render/d2_' + (credit.originalLayout ?? 'dagre') + '.svg',
+              : 'render/d2_' + (credit.originalLayout ?? 'tala') + '.svg',
             folder,
           ),
         );
@@ -261,7 +280,7 @@ async function check(browserName) {
     await left.getByRole('button', { name: 'Edit D2' }).click();
     await left.getByLabel('D2 source').fill('Input -> Output');
     await left.getByRole('button', { name: 'Render', exact: true }).click();
-    for (const layout of ['dagre', 'elk', 'tala']) {
+    for (const layout of ['elk', 'tala']) {
       await leftLayout.selectOption(layout);
       const img = left.getByRole('img', { name: 'Edited D2 diagram using ' + layout });
       await img.waitFor();

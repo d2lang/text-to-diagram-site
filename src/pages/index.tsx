@@ -135,9 +135,9 @@ export const getStaticProps: GetStaticProps = async () => {
       const full = fs.readFileSync(
         excerpt ? original : path.join(exampleDir, 'syntax', 'd2.d2'),
       );
-      const layout = source.originalLayout ?? 'dagre';
+      const layout = source.originalLayout ?? 'tala';
       const params = new URLSearchParams({
-        layout,
+        layout: layout === 'dagre' ? 'tala' : layout,
         script: deflateRawSync(full)
           .toString('base64')
           .replaceAll('+', '-')

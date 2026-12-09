@@ -3,5 +3,6 @@
   "project": "QIceRadar · Radar Wrangler",
   "url": "https://github.com/qiceradar/radar_wrangler/blob/fa1d7e5e92bec393d47a448eeb556df29775bbf2/docs/d2/pipeline.d2",
   "license": "BSD-3-Clause",
-  "adaptation": "Adapted from steps 4–7 of the data index pipeline. Script and file labels are shortened. Download, setup and release stages are omitted."
+  "adaptation": "Adapted from steps 4–7 of the data index pipeline. Script and file labels are shortened. Download, setup and release stages are omitted.",
+  "originalLayout": "dagre"
 }

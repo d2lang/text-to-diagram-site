@@ -62,7 +62,7 @@ const items = [
   {
     question: 'Can I edit a diagram here?',
     answer:
-      'Choose Edit D2 to render changes in your browser with D2.js. Try TALA, Dagre and ELK on the same input. To edit a Mermaid, Graphviz or PlantUML example, copy its source and open the linked playground.',
+      'Choose Edit D2 to render changes in your browser with D2.js. Try TALA and ELK on the same input. To edit a Mermaid, Graphviz or PlantUML example, copy its source and open the linked playground.',
     link: { text: 'Read the D2.js guide.', href: 'https://d2lang.com/tour/d2js/' },
   },
   {
