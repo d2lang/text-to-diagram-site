@@ -64,6 +64,7 @@ Open [localhost:9000](http://localhost:9000). Choose an example, two languages a
 npm run format:check
 npm run lint
 npm run typecheck
+node scripts/check-plantuml-renders.mjs
 npm run build
 npx playwright install chromium
 npm run test:browser
