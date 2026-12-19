@@ -9,17 +9,13 @@ direction: right
 
 classes: {
   container: {
-    grid-columns: 2
-    grid-rows: 2
-    grid-gap: 10
+    layout: grid {columns: 2; rows: 2; gap: 10}
     width: 600
     *.style.border-radius: 8
   }
 
   big-container: {
-    grid-columns: 2
-    grid-rows: 4
-    grid-gap: 10
+    layout: grid {columns: 2; rows: 4; gap: 10}
     width: 600
     *.style.border-radius: 8
   }
@@ -69,7 +65,7 @@ tools: Tools {
 mcp -- tools.*
 
 clients: MCP Clients {
-  grid-columns: 1
+  layout: grid {columns: 1}
   *.style.border-radius: 8
   Claude
   Cursor
