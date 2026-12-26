@@ -137,18 +137,12 @@ try {
     if (d2 && has('d2.d2')) {
       const original = join(cwd, 'original.d2');
       if (existsSync(original)) {
-        // Preserve the complete project diagram and its own layout settings.
         const { title } = JSON.parse(readFileSync(join(cwd, 'source.json'), 'utf8'));
         const svg = await d2.renderSVG(readFileSync(original, 'utf8'), { title });
         writeFileSync(join(cwd, 'original.svg'), standalone(embed(svg)));
       }
-      for (const layout of ['dagre', 'elk', 'tala']) {
-        const title = 'D2 ' + name.replace(/^\d+_/, '') + ' example';
-        save(
-          'd2_' + layout,
-          embed(await d2.renderSVG(input('d2.d2'), { layout, title })),
-        );
-      }
+      const title = 'D2 ' + name.replace(/^\d+_/, '') + ' example';
+      save('d2_tala', embed(await d2.renderSVG(input('d2.d2'), { title })));
     }
     if (browser && has('mermaid.mmd')) {
       const definition = input('mermaid.mmd');

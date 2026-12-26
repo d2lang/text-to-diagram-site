@@ -135,9 +135,7 @@ export const getStaticProps: GetStaticProps = async () => {
       const full = fs.readFileSync(
         excerpt ? original : path.join(exampleDir, 'syntax', 'd2.d2'),
       );
-      const layout = source.originalLayout ?? 'dagre';
       const params = new URLSearchParams({
-        layout,
         script: deflateRawSync(full)
           .toString('base64')
           .replaceAll('+', '-')
@@ -145,7 +143,7 @@ export const getStaticProps: GetStaticProps = async () => {
       });
       example.source = {
         ...source,
-        fullImage: `d2-${name}-${excerpt ? 'original' : layout}`,
+        fullImage: `d2-${name}-${excerpt ? 'original' : 'tala'}`,
         playground: 'https://play.d2lang.com/?' + params,
         notice: `https://github.com/d2lang/text-to-diagram-site/blob/master/src/examples/${exampleName}/LICENSE.txt`,
       };

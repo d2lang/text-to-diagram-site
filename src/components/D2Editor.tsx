@@ -1,30 +1,23 @@
 import type { D2 } from '@d2lang/d2';
 import { useEffect, useRef, useState } from 'react';
 
-function isLayout(layout: string): layout is 'dagre' | 'elk' | 'tala' {
-  return layout === 'dagre' || layout === 'elk' || layout === 'tala';
-}
-
-type Preview = { layout: string; source: string } & (
+type Preview = { source: string } & (
   { url: string; error?: never } | { error: string; url?: never }
 );
 
 export default function D2Editor({
   initialSource,
   assets,
-  layout,
   onClose,
 }: {
   initialSource: string;
   assets?: Record<string, string>;
-  layout: string;
   onClose: () => void;
 }) {
   const [source, setSource] = useState(initialSource);
   const [submitted, setSubmitted] = useState(initialSource);
   const [result, setPreview] = useState<Preview>();
-  const preview =
-    result?.layout === layout && result.source === submitted ? result : undefined;
+  const preview = result?.source === submitted ? result : undefined;
   const compiler = useRef<Promise<D2> | null>(null);
 
   useEffect(() => {
@@ -43,8 +36,8 @@ export default function D2Editor({
     async function render() {
       try {
         const d2 = await compiler.current;
-        if (!current || !d2 || !isLayout(layout)) return;
-        const output = await d2.renderSVG(submitted, { layout });
+        if (!current || !d2) return;
+        const output = await d2.renderSVG(submitted);
         // SVGs displayed as images cannot load external files. Embed the example's
         // checked-in icons without issuing requests to third-party servers.
         const svg = output.replace(
@@ -56,11 +49,10 @@ export default function D2Editor({
         if (!current) return;
         // Display edited SVG as an image. Its markup never enters the page DOM.
         url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-        setPreview({ layout, source: submitted, url });
+        setPreview({ source: submitted, url });
       } catch (error) {
         if (current)
           setPreview({
-            layout,
             source: submitted,
             error: error instanceof Error ? error.message : String(error),
           });
@@ -71,7 +63,7 @@ export default function D2Editor({
       current = false;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [layout, submitted, assets]);
+  }, [submitted, assets]);
 
   return (
     <>
@@ -108,11 +100,7 @@ export default function D2Editor({
         aria-busy={!preview}
       >
         {preview?.url ? (
-          <img
-            src={preview.url}
-            alt={`Edited D2 diagram using ${layout}`}
-            className='w-full'
-          />
+          <img src={preview.url} alt='Edited D2 diagram using TALA' className='w-full' />
         ) : preview?.error ? (
           <pre role='alert' className='w-full whitespace-pre-wrap text-left'>
             {preview.error}

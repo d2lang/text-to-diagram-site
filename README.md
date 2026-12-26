@@ -56,7 +56,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:9000](http://localhost:9000). Choose an example, two languages and their layouts. The URL records those choices. Each source has a copy button and a link to a playground. Choose **Edit D2** to render changes locally with the released [D2.js SDK](https://www.npmjs.com/package/@d2lang/d2). Changes in the editor are temporary.
+Open [localhost:9000](http://localhost:9000). Choose an example, two languages and their layouts. The URL records those choices. Each source has a copy button and a link to a playground. Choose **Edit D2** to render changes locally with the pinned [D2.js SDK](https://www.npmjs.com/package/@d2lang/d2). Changes in the editor are temporary.
 
 ### Test the site
 
@@ -70,7 +70,7 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser test serves the static export, checks every available SVG against the checked-in render, exercises shared links and runs the D2 editor with all three layouts. To check a deployment, set `SITE_URL`. To include WebKit, install it with Playwright and set `BROWSERS=chromium,webkit`.
+The browser test serves the static export, checks every available SVG against the checked-in render, exercises shared links and runs the D2 editor with TALA. To check a deployment, set `SITE_URL`. To include WebKit, install it with Playwright and set `BROWSERS=chromium,webkit`.
 
 ### Production hosting
 
@@ -112,7 +112,7 @@ Vercel owns production.
 
 ### Regenerate the diagrams
 
-[Renderer versions](src/constant/renderers.json) are shared by the site and the generation script. The root npm lockfile pins D2.js. D2, Dagre, ELK and TALA run through that SDK with no additional D2 binaries or credentials.
+[Renderer versions](src/constant/renderers.json) are shared by the site and the generation script. The root npm lockfile pins D2.js. D2 uses TALA through that SDK. Mermaid has its own Dagre and ELK renderers.
 
 ```sh
 npm run render -- --engine d2
@@ -138,7 +138,9 @@ Create a numbered directory under `src/examples/`. Include a short `description.
 
 Use `source.json` to give the gallery card a title and record the upstream project, a link to the original file at a specific revision, its license, and what changed for the comparison. Include the upstream license in `LICENSE.txt` and retain its copyright and attribution notices. All four language examples should show the same relationships.
 
-If the comparison uses an excerpt, keep the complete, self-contained corpus source in `original.d2`. The renderer produces `original.svg` with the source's own layout settings. When the comparison already includes the complete D2 source, the site reuses its existing SVG. Set `originalLayout` in `source.json` if the original uses ELK or TALA. Readers can open the complete SVG or load the full source in the D2 Playground.
+If the comparison uses an excerpt, keep the complete, self-contained source in `original.d2`. The renderer generates `original.svg` using TALA. When the comparison includes the complete source, the site reuses `render/d2_tala.svg`. Readers can open the complete SVG or load the full source in the D2 Playground.
+
+The static build copies the SVGs in each example's `archive/` directory to their original content-hashed URLs. These files keep existing bookmarks working. The gallery and renderer use only current layouts.
 
 ### Adding features
 
