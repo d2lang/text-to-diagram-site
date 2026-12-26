@@ -27,14 +27,18 @@ function reference(label: string, href: string) {
   return <UnderlineLink href={href}>{label}</UnderlineLink>;
 }
 
+const nightly = versions.d2js.includes('-nightly.');
+
 const features: Feature[] = [
   {
     title: 'Renderer version',
     description: 'The tools used to generate the examples on this site.',
     value: {
       [D2_LANG]: reference(
-        `D2 ${versions.d2} (D2.js ${versions.d2js})`,
-        `https://d2lang.com/releases/${versions.d2}/#d2js`,
+        `D2 ${versions.d2} (D2.js ${nightly ? 'nightly' : versions.d2js})`,
+        nightly
+          ? `https://github.com/d2lang/d2/commit/${versions.d2}`
+          : `https://d2lang.com/releases/${versions.d2}/#d2js`,
       ),
       [MERMAID_LANG]: reference(
         `${versions.mermaid} (CLI ${versions.mermaidCli})`,

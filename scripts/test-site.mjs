@@ -65,16 +65,6 @@ async function check(browserName) {
       new URL('/?example=trees&a=mermaid&b=d2&layout_a=elk&layout_b=dagre', base).href,
     );
     assert.equal(res.status(), 200);
-    const archived = await page.request.get(
-      new URL('/_next/static/media/d2_dagre.f83d8ab2.svg', base).href,
-    );
-    assert.equal(archived.status(), 200);
-    assert.ok(
-      (await archived.body()).equals(
-        await readFile(new URL('3_trees/archive/d2_dagre.svg', examples)),
-      ),
-      'Bookmarked Dagre image changed',
-    );
     const left = page.getByRole('region', { name: 'Comparison 1', exact: true });
     const right = page.getByRole('region', { name: 'Comparison 2', exact: true });
     const leftLang = left.getByLabel('First language');
@@ -86,12 +76,10 @@ async function check(browserName) {
     }
     await waitSelection(leftLang, 'mermaid');
     await waitSelection(leftLayout, 'elk');
-    // A link saved before D2 retired Dagre opens the same example with TALA.
-    await waitSelection(right.getByLabel('Layout 2'), 'tala');
-    assert.equal(
-      await right.getByLabel('Layout 2').locator('option[value="dagre"]').count(),
-      0,
-    );
+    await right.getByRole('img', { name: 'Trees rendered by D2 with TALA' }).waitFor();
+    assert.equal(await right.getByLabel('Layout 2').count(), 0);
+    await page.waitForURL((u) => !u.searchParams.has('layout_b'));
+    assert.equal(new URL(page.url()).searchParams.get('layout_a'), 'elk');
     await page.waitForFunction(
       () =>
         document.querySelector('section[aria-label="Comparison 1"] img[alt*=" with ELK"]')
@@ -106,6 +94,15 @@ async function check(browserName) {
       (u) => !u.searchParams.has('layout_a') && u.searchParams.get('a') === 'graphviz',
     );
     assert.equal(new URL(page.url()).searchParams.has('layout_a'), false);
+    assert.equal(new URL(page.url()).searchParams.has('layout_b'), false);
+
+    // The same layout names are still valid for Mermaid, on either side.
+    await page.goto(
+      new URL('/?example=trees&b=mermaid&layout_a=ElK&layout_b=dagre', base).href,
+    );
+    await waitSelection(right.getByLabel('Layout 2'), 'dagre');
+    await left.getByRole('img', { name: 'Trees rendered by D2 with TALA' }).waitFor();
+    await page.waitForURL((u) => !u.searchParams.has('layout_a'));
     assert.equal(new URL(page.url()).searchParams.get('layout_b'), 'dagre');
 
     let count = 0;
@@ -149,10 +146,7 @@ async function check(browserName) {
             .getAttribute('href'),
         );
         assert.equal(editUrl.origin, 'https://play.d2lang.com');
-        assert.equal(
-          editUrl.searchParams.get('layout'),
-          credit.originalLayout === 'elk' ? 'elk' : 'tala',
-        );
+        assert.equal(editUrl.searchParams.has('layout'), false);
         const originalFile = new URL('original.d2', folder);
         const excerpt = existsSync(originalFile);
         const fullSource = await readFile(
@@ -163,13 +157,9 @@ async function check(browserName) {
             Buffer.from(editUrl.searchParams.get('script'), 'base64url'),
           ).equals(fullSource),
         );
+        assert.doesNotMatch(fullSource.toString(), /layout-engine:\s*(dagre|elk)/i);
         const fullSvg = await readFile(
-          new URL(
-            excerpt
-              ? 'original.svg'
-              : 'render/d2_' + (credit.originalLayout ?? 'tala') + '.svg',
-            folder,
-          ),
+          new URL(excerpt ? 'original.svg' : 'render/d2_tala.svg', folder),
         );
         const fullUrl = await attribution
           .getByRole('link', { name: 'View complete diagram' })
@@ -178,6 +168,19 @@ async function check(browserName) {
         const fullRes = await page.request.get(new URL(fullUrl, base).href);
         assert.equal(fullRes.status(), 200);
         assert.ok(fullSvg.equals(await fullRes.body()), dir + ' full original diagram');
+      }
+      const archive = new URL('archive/', folder);
+      if (existsSync(archive)) {
+        for (const file of await readdir(archive)) {
+          const res = await page.request.get(
+            new URL('/_next/static/media/' + file, base).href,
+          );
+          assert.equal(res.status(), 200, file);
+          assert.ok(
+            (await res.body()).equals(await readFile(new URL(file, archive))),
+            file,
+          );
+        }
       }
       const files = await readdir(new URL(dir + '/render/', examples));
       for (const lang of ['d2', 'graphviz', 'mermaid', 'plantuml']) {
@@ -197,15 +200,23 @@ async function check(browserName) {
           continue;
         }
         await left.locator('.highlighted-code pre .line').first().waitFor();
-        assert.equal(
-          await leftLayout.locator('option').count(),
-          renders.length,
-          dir + '/' + lang,
-        );
+        if (lang === 'd2') {
+          assert.deepEqual(renders, ['d2_tala.svg']);
+          assert.equal(await leftLayout.count(), 0);
+          await left.getByText('TALA', { exact: true }).waitFor();
+        } else {
+          assert.equal(
+            await leftLayout.locator('option').count(),
+            renders.length,
+            dir + '/' + lang,
+          );
+        }
         for (const file of renders) {
           const layout = file.slice(lang.length + 1, -4);
-          await leftLayout.selectOption(layout);
-          await waitSelection(leftLayout, layout);
+          if (lang !== 'd2') {
+            await leftLayout.selectOption(layout);
+            await waitSelection(leftLayout, layout);
+          }
           const labels = {
             dagre: 'Dagre',
             elk: 'ELK',
@@ -280,25 +291,18 @@ async function check(browserName) {
     await left.getByRole('button', { name: 'Edit D2' }).click();
     await left.getByLabel('D2 source').fill('Input -> Output');
     await left.getByRole('button', { name: 'Render', exact: true }).click();
-    for (const layout of ['elk', 'tala']) {
-      await leftLayout.selectOption(layout);
-      const img = left.getByRole('img', { name: 'Edited D2 diagram using ' + layout });
-      await img.waitFor();
-      await page.waitForFunction(async (layout) => {
-        const img = document.querySelector(
-          'img[alt="Edited D2 diagram using ' + layout + '"]',
-        );
-        if (!img?.complete || !img.naturalWidth) return false;
-        const svg = await (await fetch(img.src)).text();
-        return svg.includes('>Input<') && svg.includes('>Output<');
-      }, layout);
-    }
+    await page.waitForFunction(async () => {
+      const img = document.querySelector('img[alt="Edited D2 diagram using TALA"]');
+      if (!img?.complete || !img.naturalWidth) return false;
+      const svg = await (await fetch(img.src)).text();
+      return svg.includes('>Input<') && svg.includes('>Output<');
+    });
     await left.getByLabel('D2 source').fill('a: {');
     await left.getByRole('button', { name: 'Render', exact: true }).click();
     await left.getByRole('alert').waitFor();
     await left.getByLabel('D2 source').fill('Recovered -> Diagram');
     await left.getByRole('button', { name: 'Render', exact: true }).click();
-    await left.getByRole('img', { name: 'Edited D2 diagram using tala' }).waitFor();
+    await left.getByRole('img', { name: 'Edited D2 diagram using TALA' }).waitFor();
     await left.getByRole('button', { name: 'Back to example' }).click();
     await left.locator('img[alt*=" rendered by "]').waitFor();
     assert.equal(

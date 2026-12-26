@@ -44,7 +44,7 @@ const languages: Record<string, { link: string; description: string }> = {
   d2: {
     link: 'https://d2lang.com',
     description:
-      'D2 describes diagrams with shapes, connections and containers. Its Go compiler also runs in browsers and Node.js through D2.js. These examples use D2.js with TALA and ELK.',
+      'D2 describes diagrams with shapes, connections and containers. Its Go compiler also runs in browsers and Node.js through D2.js. D2 uses TALA to lay out these diagrams.',
   },
   plantuml: {
     link: 'https://plantuml.com',
@@ -115,10 +115,15 @@ function Comparison({
   lang: string;
   index: number;
   requestedLayout: Choice;
-  setLayout: (value: string) => void;
+  setLayout: (value: string | undefined) => void;
   setLang: (value: string) => void;
 }) {
   const [editing, setEditing] = React.useState(false);
+  // Older comparisons pin an engine per column. Keep the other language's choice.
+  React.useEffect(() => {
+    if (lang === 'd2' && requestedLayout !== undefined) setLayout(undefined);
+  }, [lang, requestedLayout, setLayout]);
+
   const choices = LayoutOrder.filter((name) => example.render[lang]?.[name]);
   const layout = selected(choices, requestedLayout);
   const src = layout && getImage(example.render[lang][layout]);
@@ -130,22 +135,29 @@ function Comparison({
     >
       <div className='flex flex-wrap items-center gap-2 border-b border-steel-200 bg-steel-25 px-3'>
         <LanguageDropdown index={index} activeLang={lang} setActive={setLang} />
-        {choices.length > 0 && (
-          <label className='text-xs text-steel-550'>
+        {lang === 'd2' ? (
+          <span className='text-xs text-steel-550'>
             Layout
-            <select
-              aria-label={`Layout ${index}`}
-              className='block cursor-pointer rounded border border-steel-200 bg-white p-1 text-sm text-steel-900'
-              value={layout}
-              onChange={(event) => setLayout(event.target.value)}
-            >
-              {choices.map((lo) => (
-                <option key={lo} value={lo}>
-                  {LayoutCapitalizedNames[lo]}
-                </option>
-              ))}
-            </select>
-          </label>
+            <span className='block py-1 text-sm text-steel-900'>TALA</span>
+          </span>
+        ) : (
+          choices.length > 0 && (
+            <label className='text-xs text-steel-550'>
+              Layout
+              <select
+                aria-label={`Layout ${index}`}
+                className='block cursor-pointer rounded border border-steel-200 bg-white p-1 text-sm text-steel-900'
+                value={layout}
+                onChange={(event) => setLayout(event.target.value)}
+              >
+                {choices.map((lo) => (
+                  <option key={lo} value={lo}>
+                    {LayoutCapitalizedNames[lo]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )
         )}
         <LanguageInfo activeLang={lang} />
       </div>
@@ -153,7 +165,6 @@ function Comparison({
         <D2Editor
           initialSource={example.syntax.d2}
           assets={example.assets}
-          layout={layout}
           onClose={() => setEditing(false)}
         />
       ) : (
