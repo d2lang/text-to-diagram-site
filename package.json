@@ -15,7 +15,7 @@
     "test:browser": "node scripts/test-site.mjs"
   },
   "dependencies": {
-    "@d2lang/d2": "0.5.1-nightly.20261226.gbe6be2c18389",
+    "@d2lang/d2": "0.5.2",
     "@floating-ui/react": "0.27.20",
     "clsx": "2.1.1",
     "next": "16.5.3",
@@ -25,21 +25,21 @@
     "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@shikijs/langs": "4.8.2",
+    "@shikijs/langs": "4.8.3",
     "@svgr/webpack": "8.1.0",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "next-sitemap": "4.2.3",
-    "oxlint": "1.99.0",
+    "oxlint": "1.100.0",
     "playwright": "1.66.1",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
     "serve": "14.2.8",
-    "shiki": "4.8.2",
+    "shiki": "4.8.3",
     "tailwindcss": "4.3.5",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "typescript": "7.1.2"
   },
   "engines": {

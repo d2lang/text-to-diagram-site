@@ -138,11 +138,17 @@ try {
       const original = join(cwd, 'original.d2');
       if (existsSync(original)) {
         const { title } = JSON.parse(readFileSync(join(cwd, 'source.json'), 'utf8'));
-        const svg = await d2.renderSVG(readFileSync(original, 'utf8'), { title });
+        const svg = await d2.renderSVG(readFileSync(original, 'utf8'), {
+          title,
+          layout: 'tala',
+        });
         writeFileSync(join(cwd, 'original.svg'), standalone(embed(svg)));
       }
       const title = 'D2 ' + name.replace(/^\d+_/, '') + ' example';
-      save('d2_tala', embed(await d2.renderSVG(input('d2.d2'), { title })));
+      save(
+        'd2_tala',
+        embed(await d2.renderSVG(input('d2.d2'), { title, layout: 'tala' })),
+      );
     }
     if (browser && has('mermaid.mmd')) {
       const definition = input('mermaid.mmd');
